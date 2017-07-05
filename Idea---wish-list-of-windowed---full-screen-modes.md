@@ -2,7 +2,7 @@
 
 Here comes a brain dump of windowed / full-screen modes for different use cases. I see two classes of programs. One where the aspect ratio is important like productivity applications (WYSIWYG) and others where it is not or less important like demos, games, and video player.
 
-| Mode        | Scaling | Aspect ratio | SLD | X   | Use case |
+| Mode        | Scaling | Aspect ratio | SDL | X   | Use case |
 | ----------- | ------- | ------------ | --- | --- | -------- |
 | windowed    | no      | fixed        |     |     | productivity apps |
 | windowed    | 2x      | fixed        |     |     | demos, games, video player |
