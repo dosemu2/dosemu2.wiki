@@ -12,7 +12,7 @@ Here comes a brain dump of windowed / full-screen modes for different use cases.
 | 6) | full-screen | full    | fixed        |      |     | any |
 | 7) | full-screen | full    | scaled up    | yes  | yes | demos, games, video player |
 
-* The SDL / X column should reflect what is currently supported. An empty fields needs still to be verified.
+\* The SDL / X column should reflect what is currently supported. An empty fields needs still to be verified.
 
 1) The window is of fixed size and correct aspect ratio. Resizing of the window is disabled.
 
