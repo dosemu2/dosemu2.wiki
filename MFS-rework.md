@@ -2,28 +2,35 @@
 * Remove multiple initialisation methods
   * Switch to single init method based on the requirement that emufs.sys is loaded in config.sys
   * Stas can rewrite revectoring mechanism now that simpler initialisation method allows
-  
-* Remove Dosemu's behind scenes meddling with DOS's redirection of drives
-  * Only use DOS published interface to manipulate drive redirection.
-  * Have the initialisation function (called by emufs.sys) enumerate the fatfs drives to be overlayed, store root path, readonly in the corresponding drives array entry. Note at this point DOS is unaware of it and has not set up redirection.
-  * Have new list function inte6/0x501 return configuration details for drives in the 'configured but not redirected' state.
+
 * Remove reliance on SYSVARS LOL derived CDS
   * Will allow DOSes such as DR-DOS 5 and 6 to use MFS and so have R/W drives.
-  * Will allow the code to be simplified by not needing to continually update location of CDS, as according to the existing code it can move.
+  * Will allow the code to be simplified by removing the requirement to continually update location of CDS, as according to the existing code it can move.
+
+* Remove Dosemu's behind scenes meddling with DOS's redirection of drives
+  * Only use DOS published interface to manipulate drive redirection.
+  * Have the initialisation function called by emufs.sys. We can guarantee after the revect changes mfs.c:dos_fs_dev() has its bx==500 function called as the first operation expected of the redirector.
+  * Have new list function inte6/0x501 enumerate the fatfs drives to be overlaid, and return root path, read only state. This function is designed to be an analogue of int21/5f05. Note at this point DOS has not set up redirection.
+
 * Update emufs.sys
   * Remove emufs.sys command line drive redirection facility, user can use lredir2 instead.
   * Call the init function via inte6/MFS subfunction 0x500.
-  * Call new list function via inte6/MFS subfunction 0x501 for each drive letter, any returned information is used to call int21/5f/03 to make DOS redirect the drive.
-* Update lredir2
-  * Simplify lredir2 to not require LINUX\FS prefix on drive redirection, cancel redirection or display of such
-  * Maintain lredir use of LINUX\FS prefix for compatibility
+  * Call new list function via inte6/MFS subfunction 0x501 for each drive letter, any returned information is used to call int21/5f/03 to make DOS redirect the drive. 
+
+* Update lredir
+   * _Changes to UNC handling complete - see c4120d6_
 
 # Thoughts
-* MFS has cdrom support - what does this offer, is this useful?
-* MFS has printing support - what does this offer?
+* MFS has [MSCDEX](https://en.wikipedia.org/wiki/MSCDEX) cdrom support
+  * is this useful and why?
+* MFS has printing support
+  * what does this offer? _Many LPTx ports. This was a very popular request back in dosemu1 days._
 * Config.sys - processing
   * Emufs.sys loaded automatically somehow
-  * Lastdrive may be forced to 26
-* The driver signature CX value is confusing, int21/5f02 suggests it can be used for the driver to decide whether to handle the call, or pass it on to the next chained redirector, but int21/5f03 shows it more as a user data save / restore facility. If we can't use it on int21/5f03 to select the 'right' redirector in the chain, then perhaps we really do need to use the LINUX\FS prefix? This only becomes an issue if we load more than one redirector (PC-NFS, LAN MANAGER), how likely is that? Even if we can get the signature working for MFS, do other redirectors honour it? RBIL suggests that some known signature values are 0000h LANtastic and 4E57h ('NW') NetWare. The first does not look very distinctive.
+  * Lastdrive may be forced to Z
+* The driver signature CX value is confusing, int21/5f02 suggests it can be used for the driver to decide whether to handle the call, or pass it on to the next chained redirector, but int21/5f03 shows it more as a user data save / restore facility.
+  1. RBIL suggests that some known signature values are 0000h LANtastic and 4E57h ('NW') NetWare. But why would the caller want to pass that as user data when setting up redirection, perhaps RBIL example data is wrong?
+  2. CX on int21/5f03 is currently being used to pass the readonly and cdrom data
+
 * The whole LFN thing needs to be considered. Currently it uses global CDS to glean current directory for MFS drive; I think that can be avoided by storing the current directory for each redirected MFS drive using the info in the int2f/11/05 hook. I still need to understand the function of the 'truename' call, and if that can simplify things.
 
