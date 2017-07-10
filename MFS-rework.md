@@ -20,6 +20,9 @@
 * Update lredir
    * _Changes to UNC handling complete - see c4120d6_
 
+* Other changes
+   * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
+
 # Thoughts
 * MFS has [MSCDEX](https://en.wikipedia.org/wiki/MSCDEX) cdrom support
   * is this useful and why?
