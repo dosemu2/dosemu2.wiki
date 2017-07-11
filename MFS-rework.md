@@ -10,12 +10,13 @@
 * Remove Dosemu's behind scenes meddling with DOS's redirection of drives
   * Only use DOS published interface to manipulate drive redirection.
   * Have the initialisation function called by emufs.sys. We can guarantee after the revect changes mfs.c:dos_fs_dev() has its bx==500 function called as the first operation expected of the redirector.
-  * Have new list function inte6/0x501 enumerate the fatfs drives to be overlaid, and return root path, read only state. This function is designed to be an analogue of int21/5f05. Note at this point DOS has not set up redirection.
+  * Create a new function inte6/0x501 to return the initialisation status, so that lredir can confirm emufs.sys loading before attempting redirector operations.
+  * Have new list function inte6/0x502 enumerate the fatfs drives to be overlaid, and return root path, read only state. This function is designed to be an analogue of int21/5f05. Note at this point DOS has not set up redirection.
 
 * Update emufs.sys
   * Remove emufs.sys command line drive redirection facility, user can use lredir2 instead.
   * Call the init function via inte6/MFS subfunction 0x500.
-  * Call new list function via inte6/MFS subfunction 0x501 for each drive letter, any returned information is used to call int21/5f/03 to make DOS redirect the drive. 
+  * Call new list function via inte6/MFS subfunction 0x502 for each drive letter, any returned information is used to call int21/5f/03 to make DOS redirect the drive. 
 
 * Update lredir
    * _Changes to UNC handling complete - see c4120d6_
@@ -38,3 +39,5 @@
 * The whole LFN thing needs to be considered. Currently it uses global CDS to glean current directory for MFS drive; I think that can be avoided by storing the current directory for each redirected MFS drive using the info in the int2f/11/05 hook. I still need to understand the function of the 'truename' call, and if that can simplify things.
 
 * Why does the lredir2 program upcase the resource string before submitting it to the redirector? This makes it hard to find the linux path and gives potential name clashes on the linux filesystem. e.g. /tmp and /TMP
+
+* Possibly emufs.sys can establish the lastdrive value and pass it to the redirector on init. This would remove the need to access LOL last drive parameter, which is not supported across all redirector versions.
