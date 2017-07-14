@@ -6,15 +6,18 @@
 * Initialisation
   * Have the initialisation function called by emufs.sys. We can guarantee after the revect changes mfs.c:dos_fs_dev() has its bx==500 function called as the first operation expected of the redirector.
   * Create a new function inte6/0x501 to return the initialisation status, so that lredir can confirm emufs.sys loading before attempting redirector operations.
-  * Have new list function inte6/0x502 enumerate the fatfs drives to be overlaid, and return root path, read only state. This function is designed to be an analogue of int21/5f05. Note at this point DOS has not set up redirection.
+  * Create a new function inte6/0x502 to enumerate the fatfs drives to be and arrange for them to be redirected.
+  * Create a new function inte6/0x502 to enumerate the and arrange for them to be redirected.
 
 * Update emufs.sys
   * Remove emufs.sys command line drive redirection facility, user can use lredir2 instead.
   * Call the init function via inte6/MFS subfunction 0x500.
-  * Call new list function via inte6/MFS subfunction 0x502 for each drive letter, any returned information is used to redirect the drive.
+  * Call new drive setup function via inte6/MFS subfunction 0x502.
+  * Call new printer setup function via inte6/MFS subfunction 0x503.
 
 * Update lredir
    * Changes to UNC handling - _complete see c4120d6_
+   * Remove the MFS initialisation code, replace with check that emufs.sys has done init.
 
 # Unlikely changes
 
@@ -27,7 +30,6 @@
 
 > * Remove Dosemu's behind scenes meddling with DOS's redirection of drives
 >   * Only use DOS published interface to manipulate drive redirection.
-
 
 # Thoughts
 * MFS has [MSCDEX](https://en.wikipedia.org/wiki/MSCDEX) cdrom support
@@ -45,4 +47,4 @@
 
 * Why does the lredir2 program upcase the resource string before submitting it to the redirector? This makes it hard to find the linux path and gives potential name clashes on the linux filesystem. e.g. /tmp and /TMP
 
-* Possibly emufs.sys can establish the lastdrive value and pass it to the redirector on init. This would remove the need to access LOL last drive parameter, which is not supported across all redirector versions.
+* Possibly emufs.sys can establish the lastdrive value and pass it to the redirector on init. This would remove the need to access LOL last drive parameter, which is not supported across all redirector versions. This lastdrive value is available as a field in the device driver request header, but only if the device driver is of type block.
