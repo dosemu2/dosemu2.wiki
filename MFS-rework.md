@@ -3,12 +3,7 @@
   * Switch to single init method based on the requirement that emufs.sys is loaded in config.sys
   * Stas can rewrite revectoring mechanism now that simpler initialisation method allows
 
-* Remove reliance on SYSVARS LOL derived CDS
-  * Will allow DOSes such as DR-DOS 5 and 6 to use MFS and so have R/W drives.
-  * Will allow the code to be simplified by removing the requirement to continually update location of CDS, as according to the existing code it can move.
-
-* Remove Dosemu's behind scenes meddling with DOS's redirection of drives
-  * Only use DOS published interface to manipulate drive redirection.
+* Initialisation
   * Have the initialisation function called by emufs.sys. We can guarantee after the revect changes mfs.c:dos_fs_dev() has its bx==500 function called as the first operation expected of the redirector.
   * Create a new function inte6/0x501 to return the initialisation status, so that lredir can confirm emufs.sys loading before attempting redirector operations.
   * Have new list function inte6/0x502 enumerate the fatfs drives to be overlaid, and return root path, read only state. This function is designed to be an analogue of int21/5f05. Note at this point DOS has not set up redirection.
@@ -16,13 +11,23 @@
 * Update emufs.sys
   * Remove emufs.sys command line drive redirection facility, user can use lredir2 instead.
   * Call the init function via inte6/MFS subfunction 0x500.
-  * Call new list function via inte6/MFS subfunction 0x502 for each drive letter, any returned information is used to call int21/5f/03 to make DOS redirect the drive. 
+  * Call new list function via inte6/MFS subfunction 0x502 for each drive letter, any returned information is used to redirect the drive.
 
 * Update lredir
-   * _Changes to UNC handling complete - see c4120d6_
+   * Changes to UNC handling - _complete see c4120d6_
 
-* Other changes
-   * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
+# Unlikely changes
+
+> * Other changes
+>   * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
+
+> * Remove reliance on SYSVARS LOL derived CDS
+>    * Will allow DOSes such as DR-DOS 5 and 6 to use MFS and so have R/W drives.
+>    * Will allow the code to be simplified by removing the requirement to continually update location of CDS, as according to the existing code it can move.
+
+> * Remove Dosemu's behind scenes meddling with DOS's redirection of drives
+>   * Only use DOS published interface to manipulate drive redirection.
+
 
 # Thoughts
 * MFS has [MSCDEX](https://en.wikipedia.org/wiki/MSCDEX) cdrom support
