@@ -39,6 +39,7 @@
 * Config.sys - processing
   * Emufs.sys loaded automatically somehow
   * Lastdrive may be forced to Z
+  * Since config.sys is now loaded from fatfs, there is no opportunity to substitute the config.emufs value in the filename as the QUALIFY_FILENAME int2f/11/23 function is not called.
 * The driver signature CX value is confusing, int21/5f02 suggests it can be used for the driver to decide whether to handle the call, or pass it on to the next chained redirector, but int21/5f03 shows it more as a user data save / restore facility.
   1. RBIL suggests that some known signature values are 0000h LANtastic and 4E57h ('NW') NetWare. But why would the caller want to pass that as user data when setting up redirection, perhaps RBIL example data is wrong?
   2. CX on int21/5f03 is currently being used to pass the readonly and cdrom data
