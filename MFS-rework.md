@@ -48,4 +48,4 @@
 
 * Why does the lredir2 program upcase the resource string before submitting it to the redirector? This makes it hard to find the linux path and gives potential name clashes on the linux filesystem. e.g. /tmp and /TMP
 
-* Possibly emufs.sys can establish the lastdrive value and pass it to the redirector on init. This would remove the need to access LOL last drive parameter, which is not supported across all redirector versions. This lastdrive value is available as a field in the device driver request header, but only if the device driver is of type block.
+* Possibly emufs.sys can establish the lastdrive value and pass it to the redirector on init. This would remove the need to access LOL last drive parameter, which is not supported across all redirector versions. DR-DOS has an interrupt call to retrieve the last drive parameter.
