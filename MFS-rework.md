@@ -10,10 +10,10 @@
   * Call new drive setup function via inte6/MFS subfunction 0x7.
   * Call new printer setup function via inte6/MFS subfunction 0x8.
 
-# Unlikely changes
-> * Other changes
->   * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
+* Other changes
+  * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
 
+# Unlikely changes
 > * Remove reliance on SYSVARS LOL derived CDS
 >    * Will allow DOSes such as DR-DOS 5 and 6 to use MFS and so have R/W drives.
 >    * Will allow the code to be simplified by removing the requirement to continually update location of CDS, as according to the existing code it can move.
