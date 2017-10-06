@@ -1,17 +1,5 @@
 # Goals
-* Remove multiple initialisation methods
-  * Switch to single init method based on the requirement that emufs.sys is loaded in config.sys. Currently MFS init is triggered on first file open. This is usually the call to open config.sys, and means that the emufs.sys based init call never performs useful work, only duplicate.
 
-* Initialisation
-  * Create a new MFS subhelper 0x7 to enumerate the fatfs drives to be and arrange for them to be redirected.
-  * Create a new MFS subhelper 0x8 to enumerate the and arrange for them to be redirected.
-
-* Update emufs.sys
-  * Call new drive setup function via inte6/MFS subfunction 0x7.
-  * Call new printer setup function via inte6/MFS subfunction 0x8.
-
-* Other changes
-  * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
 
 # Unlikely changes
 > * Remove reliance on SYSVARS LOL derived CDS
@@ -21,24 +9,27 @@
 > * Remove Dosemu's behind scenes meddling with DOS's redirection of drives
 >   * Only use DOS published interface to manipulate drive redirection.
 
-# Thoughts
-* MFS has [MSCDEX](https://en.wikipedia.org/wiki/MSCDEX) cdrom support
-  * is this useful and why?
-* MFS has printing support
-  * what does this offer? _Many LPTx ports. This was a very popular request back in dosemu1 days._
-* Config.sys - processing
-  * Emufs.sys loaded automatically somehow
-  * Lastdrive may be forced to Z
+> * Config.sys - processing
+>   * Emufs.sys loaded automatically somehow
+>   * Lastdrive may be forced to Z
   
-* The driver signature CX value is confusing, int21/5f02 suggests it can be used for the driver to decide whether to handle the call, or pass it on to the next chained redirector, but int21/5f03 shows it more as a user data save / restore facility.
-  1. RBIL suggests that some known signature values are 0000h LANtastic and 4E57h ('NW') NetWare. But why would the caller want to pass that as user data when setting up redirection, perhaps RBIL example data is wrong?
-  2. CX on int21/5f03 is currently being used to pass the readonly and cdrom data
+> * The whole LFN thing needs to be considered. Currently it uses global CDS to glean current directory for MFS drive; I think that can be avoided by storing the current directory for each redirected MFS drive using the info in the int2f/11/05 hook. I still need to understand the function of the 'truename' call, and if that can simplify things.
 
-* The whole LFN thing needs to be considered. Currently it uses global CDS to glean current directory for MFS drive; I think that can be avoided by storing the current directory for each redirected MFS drive using the info in the int2f/11/05 hook. I still need to understand the function of the 'truename' call, and if that can simplify things.
+> * Why does the lredir2 program upcase the resource string before submitting it to the redirector? This makes it hard to find the linux path and gives potential name clashes on the linux filesystem. e.g. /tmp and /TMP
 
-* Why does the lredir2 program upcase the resource string before submitting it to the redirector? This makes it hard to find the linux path and gives potential name clashes on the linux filesystem. e.g. /tmp and /TMP
+> * Remove multiple initialisation methods
+>   * Switch to single init method based on the requirement that emufs.sys is loaded in config.sys. Currently MFS init is triggered on first file open. This is usually the call to open config.sys, and means that the emufs.sys based init call never performs useful work, only duplicate.
 
-* Possibly emufs.sys can establish the lastdrive value and pass it to the redirector on init. This would remove the need to access LOL last drive parameter, which is not supported across all redirector versions. DR-DOS has an interrupt call to retrieve the last drive parameter.
+> * Initialisation
+>   * Create a new MFS subhelper 0x7 to enumerate the fatfs drives to be and arrange for them to be redirected.
+>   * Create a new MFS subhelper 0x8 to enumerate the and arrange for them to be redirected.
+
+> * Update emufs.sys
+>   * Call new drive setup function via inte6/MFS subfunction 0x7.
+>   * Call new printer setup function via inte6/MFS subfunction 0x8.
+
+> * Other changes
+>   * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
 
 # Done
 * Initialisation
