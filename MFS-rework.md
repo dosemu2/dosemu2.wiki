@@ -44,4 +44,4 @@
   * Since config.sys can now be loaded from fatfs, substitution of the config.emufs value in the filename is done there.
 
 * Other changes
-  * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
+  * uhook_lredir() removed as it changed drive redirection without using the DOS interface
