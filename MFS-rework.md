@@ -27,9 +27,6 @@
 >   * Call new drive setup function via inte6/MFS subfunction 0x7.
 >   * Call new printer setup function via inte6/MFS subfunction 0x8.
 
-> * Other changes
->   * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
-
 # Done
 * Initialisation
   * Have the initialisation MFS subhelper called by emufs.sys. We can guarantee after the revect changes mfs.c:dos_fs_dev() is called as the first operation expected of the redirector.
@@ -45,3 +42,6 @@
 
 * Config.sys - processing
   * Since config.sys can now be loaded from fatfs, substitution of the config.emufs value in the filename is done there.
+
+* Other changes
+  * uhook_lredir() will be removed as it changes drive redirection without using the DOS interface
