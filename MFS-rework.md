@@ -5,9 +5,6 @@
 >    * Will allow DOSes such as DR-DOS 5 and 6 to use MFS and so have R/W drives.
 >    * Will allow the code to be simplified by removing the requirement to continually update location of CDS, as according to the existing code it can move.
 
-> * Remove Dosemu's behind scenes meddling with DOS's redirection of drives
->   * Only use DOS published interface to manipulate drive redirection.
-
 > * Config.sys - processing
 >   * Emufs.sys loaded automatically somehow
 >   * Lastdrive may be forced to Z
@@ -16,21 +13,12 @@
 
 > * Why does the lredir2 program upcase the resource string before submitting it to the redirector? This makes it hard to find the linux path and gives potential name clashes on the linux filesystem. e.g. /tmp and /TMP
 
-> * Remove multiple initialisation methods
->   * Switch to single init method based on the requirement that emufs.sys is loaded in config.sys. Currently MFS init is triggered on first file open. This is usually the call to open config.sys, and means that the emufs.sys based init call never performs useful work, only duplicate.
-
-> * Initialisation
->   * Create a new MFS subhelper 0x7 to enumerate the fatfs drives to be and arrange for them to be redirected.
->   * Create a new MFS subhelper 0x8 to enumerate the and arrange for them to be redirected.
-
-> * Update emufs.sys
->   * Call new drive setup function via inte6/MFS subfunction 0x7.
->   * Call new printer setup function via inte6/MFS subfunction 0x8.
 
 # Done
 * Initialisation
   * Have the initialisation MFS subhelper called by emufs.sys. We can guarantee after the revect changes mfs.c:dos_fs_dev() is called as the first operation expected of the redirector.
   * Create a new MFS subhelper 0x6 to return the initialisation status, so that lredir can confirm emufs.sys loading before attempting redirector operations.
+  * Restored automatic MFS initialisation for older DOS versions(< 3.30) by triggering upon open of command processor.
 
 * Update emufs.sys
   * Remove emufs.sys command line drive redirection facility, user can use lredir2 instead.
@@ -45,3 +33,12 @@
 
 * Other changes
   * uhook_lredir() removed as it changed drive redirection without using the DOS interface
+
+* Remove Dosemu's behind scenes meddling with DOS's redirection of drives
+  * Only use DOS published interface to manipulate drive redirection.
+
+* Remove multiple initialisation flow
+  * Both emufs.sys and Dosemu automatic MFS startup use the same path of version detection, initialisation and emumeration of fatfs drives for redirection.
+
+* SYSVARS LOL derived CDS
+  * mfs.c no longer uses the global CDS array, except as a fallback for broken Freedos during DOS drive creation
