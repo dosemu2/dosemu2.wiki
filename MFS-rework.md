@@ -1,18 +1,17 @@
 # Goals
 
-# Unlikely changes
-> * Remove reliance on SYSVARS LOL derived CDS
->    * Will allow DOSes such as DR-DOS 5 and 6 to use MFS and so have R/W drives.
->    * Will allow the code to be simplified by removing the requirement to continually update location of CDS, as according to the existing code it can move.
+# Possible changes
+> * Add support for DOSes such as DR-DOS 5 and 6 to use MFS and so have R/W drives.
 
 > * Config.sys - processing
 >   * Emufs.sys loaded automatically somehow
 >   * Lastdrive may be forced to Z
   
-> * The whole LFN thing needs to be considered. Currently it uses global CDS to glean current directory for MFS drive; I think that can be avoided by storing the current directory for each redirected MFS drive using the info in the int2f/11/05 hook. I still need to understand the function of the 'truename' call, and if that can simplify things.
+> * The whole LFN thing needs to be considered. I still need to understand the function of the 'truename' call, and if that can simplify things.
 
 > * Why does the lredir2 program upcase the resource string before submitting it to the redirector? This makes it hard to find the linux path and gives potential name clashes on the linux filesystem. e.g. /tmp and /TMP
 
+> * Remove the on the fly drive mapping e.g. `type \\linux\fs\etc\hosts` displays content of /etc/hosts without a DOS drive being mapped.
 
 # Done
 * Initialisation
@@ -42,3 +41,8 @@
 
 * SYSVARS LOL derived CDS
   * mfs.c no longer uses the global CDS array, except as a fallback for broken Freedos during DOS drive creation
+  * allows the code to be simplified by removing the requirement to continually update location of CDS, as according to the existing code it can move.
+
+* LFN
+  * it used global CDS to glean current directory for MFS drive which can be avoided by storing the current directory for each redirected MFS drive using the info in the int2f/11/05 hook.
+
