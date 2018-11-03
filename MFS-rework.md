@@ -7,7 +7,9 @@
 >   * Emufs.sys loaded automatically somehow
 >   * Lastdrive may be forced to Z
   
-> * The whole LFN thing needs to be considered. I still need to understand the function of the 'truename' call, and if that can simplify things.
+> * Need to understand the function of the `qualify_filename` / `truename` calls and if they can simplify things regarding LFN.
+>   * possibly reinstate JOIN / SUBST support for LFN on MFS drives.
+>   * possibly save unix conversion of DOS current path in drives array to speed up truename lookups.
 
 > * Why does the lredir2 program upcase the resource string before submitting it to the redirector? This makes it hard to find the linux path and gives potential name clashes on the linux filesystem. e.g. /tmp and /TMP
 
