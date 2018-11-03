@@ -1,6 +1,6 @@
 # Goals
 
-# Possible changes
+## Possible changes
 > * Add support for DOSes such as DR-DOS 5 and 6 to use MFS and so have R/W drives.
 
 > * Config.sys - processing
@@ -13,7 +13,7 @@
 
 > * Remove the on the fly drive mapping e.g. `type \\linux\fs\etc\hosts` displays content of /etc/hosts without a DOS drive being mapped.
 
-# Done
+## Done
 * Initialisation
   * Have the initialisation MFS subhelper called by emufs.sys. We can guarantee after the revect changes mfs.c:dos_fs_dev() is called as the first operation expected of the redirector.
   * Create a new MFS subhelper 0x6 to return the initialisation status, so that lredir can confirm emufs.sys loading before attempting redirector operations.
