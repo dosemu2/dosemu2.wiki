@@ -88,3 +88,39 @@ Notice the two greater-than signs in the second line. When you restart dosemu, t
 `gedit ~/.dosemu/drive_c/userhook.bat`
 
 14. (NOTE.) The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
+
+### Change text screen size (interim solution)
+
+15. (OPTIONAL.) _This is an interim solution, subject to future development._ If you want to use text screens with larger sizes than the default 25x80 layout, perform the following steps.
+
+In the Terminal, type this command to edit the dosemu2 configuration file (and note the dot in the filename):
+
+`gedit ~/.dosemurc`
+
+Find the line that reads
+
+`# $_X_font = ""`
+
+and change it by removing the comment at the start of the line (#) and changing the rest to read
+
+`$_X_font = "vga"`
+
+Save and close the file.
+
+Then download this mode.com file (from the old dosemu-freedos project) to your Downloads folder:
+
+[mode.com](http://www.columbia.edu/~em36/wpdos/mode.com)
+
+Then, in the Terminal, enter this command:
+
+`sudo cp -i ~/Downloads/mode.com /usr/share/dosemu/dosemu2-cmds-0.2/dosemu`
+
+Now start dosemu2. At the command prompt, you can enter commands like these:
+
+`mode con lines=50 cols=80`
+`mode con lines=43 cols=132`
+`mode con lines=50 cols=132`
+
+Not all combinations work correctly, and some require a "cls" command before the screen becomes usable. For other possibilities, enter:
+
+`mode /?`
