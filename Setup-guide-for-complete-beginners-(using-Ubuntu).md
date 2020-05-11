@@ -34,9 +34,9 @@ This procedure has been tested on Ubuntu 20.04. It may not work with other Ubunt
 `cp -i /etc/dosemu/dosemu.conf ~/`  
 `mv -i dosemu.conf .dosemurc`
 
-(Notice the dot in the third line.) This will made a user-editable copy of the dosemu2 configuration file. 
+(Notice the dot in the third line.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. 
 
-10. (OPTIONAL.) Still in the terminal, enter (and keeping in mind the dot in the filename):
+10. (OPTIONAL.) Still in the Terminal, enter (and keep in mind the dot in the filename):
 
 `gedit ~/.dosemurc`
 
@@ -56,11 +56,11 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 `$_hdimage = "+0 drives/* -18 +1"`
 
-If you created two additional drives in step 8, this will cause them to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) Save and close the file.
+If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) Save and close the file.
 
 ### Install a printer
 
-11. (OPTIONAL). To install a printer, click Activities, search for Printers, and select Printers. When the Printers window opens, click Add a Printer. When CUPS-BRF-Printer appears, ignore it, and enter the address of a network in the field at the bottom of the dialog box (for example, http://192.168.1.99). Your printer may appear with two or more different names; choose the friendliest name and click Add.
+11. (OPTIONAL). To install a printer in Ubuntu Linux, click Activities, search for Printers, and select Printers. When the Printers window opens, click Add a Printer. When CUPS-BRF-Printer appears, ignore it, and enter the address of a network in the field at the bottom of the dialog box (for example, http://192.168.1.99). Your printer may appear with two or more different names; choose the friendliest name and click Add.
 
 When the printer appears in the printer list, click on the gear icon and add a checkmark next to Use Printer by Default. You may want to look other options on this menu. When you are done, close the Printers window.
 
@@ -78,11 +78,13 @@ You will need to log out and in again to see the new icon.
 
 ### Create an autoexec.bat
 
-13. (OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create this file in a text editor (like gedit) and save it in the c_drive folder described in step 7 above. Or you can create and add to the fileat the dosemu2 prompt by entering commands like this
+13. (OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create and add to the fileat the dosemu2 prompt by entering commands like this
 
 `echo CD WP51>C:\USERHOOK.BAT`  
 `echo WP>>C:\USERHOOK.BAT`
 
-Notice the two greater-than signs in the second line. When you restart dosemu, these commands will run automatically.
+Notice the two greater-than signs in the second line. When you restart dosemu, these commands will run automatically. Of course, you can create or edit this file in a text editor, for example, by entering this command in the Terminal:
+
+`gedit ~/.dosemu/drive_c/USERHOOK.BAT`
 
 14. (NOTE.) The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to.
