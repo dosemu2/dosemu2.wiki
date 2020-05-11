@@ -113,14 +113,16 @@ Then download this mode.com file (from the old dosemu-freedos project) to your D
 
 Then, in the Terminal, enter this command:
 
-`sudo cp -i ~/Downloads/mode.com /usr/share/dosemu/dosemu2-cmds-0.2/dosemu`
+`cp -i ~/Downloads/mode.com ~/.dosemu/drive_c/mode.com`
 
-Now start dosemu2. At the command prompt, you can enter commands like these:
+This puts the file in the root directory of your C: drive, but of course you can create (for example) a C:\FREEDOS directory and move it there.
 
-`mode con lines=50 cols=80`
-`mode con lines=43 cols=132`
-`mode con lines=50 cols=132`
+Now start dosemu2. At the command prompt, you can enter commands like these (assuming that mode.com is in C:\):
+
+`c:\mode con lines=50 cols=80`
+`c:\mode con lines=43 cols=132`
+`c:\mode con lines=50 cols=132`
 
 Not all combinations work correctly, and some require a "cls" command before the screen becomes usable. For other possibilities, enter:
 
-`mode /?`
+`c:\mode /?`
