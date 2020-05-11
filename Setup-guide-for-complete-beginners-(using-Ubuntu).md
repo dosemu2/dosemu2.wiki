@@ -85,6 +85,6 @@ You will need to log out and in again to see the new icon.
 
 Notice the two greater-than signs in the second line. When you restart dosemu, these commands will run automatically. Of course, you can create or edit this file in a text editor, for example, by entering this command in the Terminal:
 
-`gedit ~/.dosemu/drive_c/USERHOOK.BAT`
+`gedit ~/.dosemu/drive_c/userhook.bat`
 
 14. (NOTE.) The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
