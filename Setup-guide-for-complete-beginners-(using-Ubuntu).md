@@ -87,4 +87,4 @@ Notice the two greater-than signs in the second line. When you restart dosemu, t
 
 `gedit ~/.dosemu/drive_c/USERHOOK.BAT`
 
-14. (NOTE.) The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to.
+14. (NOTE.) The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
