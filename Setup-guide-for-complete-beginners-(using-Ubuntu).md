@@ -1,6 +1,6 @@
 A few posts here have asked for help in setting up dosemu2. Here is a guide for complete beginners, suitable for people who have never used Linux, but recently installed Ubuntu and want to run DOS applications. Any experienced Linux user will NOT need most of these instructions, but complete beginners may find them useful.
 
-This procedure has been tested on Ubuntu 20.04. It may not work with other Ubuntu versions, and will absolutely not work with non-Ubuntu-based distros.
+This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not work with other Ubuntu versions, and will absolutely not work with non-Ubuntu-based distros.
 
 ### Initial installation
 
