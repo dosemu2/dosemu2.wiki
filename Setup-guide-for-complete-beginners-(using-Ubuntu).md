@@ -24,7 +24,7 @@ This procedure has been tested on Ubuntu 20.04. It may not work with other Ubunt
 
 ### Add drive letters
 
-8. (OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon at the upper right of the menu; enter the name "drives" (no quotation marks) to create a folder named drives at the same level as the folder named drive_c. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named "drive_d"; repeat with "drive_e" if you want a drive E:. Close the file manager.
+8. (OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name "drives" (no quotation marks) to create a folder named drives at the same level as the folder named drive_c. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named "drive_d"; repeat with "drive_e" if you want a drive E:. Close the file manager.
 
 ### Modify dosemu2 configuration
 
