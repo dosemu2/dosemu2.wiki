@@ -2,6 +2,8 @@ A few posts here have asked for help in setting up dosemu2. Here is a guide for 
 
 This procedure has been tested on Ubuntu 20.04, and applies ONLY to Ubuntu 20.04.
 
+### Initial installation
+
 1. Click on Activities, search for Terminal; when the Terminal icon appears, right-click on it and select Add to Favorites from the pop-up menu.
 
 2. Click on the Terminal icon in the sidebar and enter these commands, responding to any prompts as they appear (you will need to enter your password):
@@ -20,9 +22,13 @@ This procedure has been tested on Ubuntu 20.04, and applies ONLY to Ubuntu 20.04
 
 7. In the file manager sidebar, navigate to your Home folder and, in the list of folders inside the Home folder, click on .dosemu (note the initial dot) to open it. The folder named drive_c is the C: drive in dosemu2. You can copy files or folders in that folder (perhaps dragging them from your Downloads folder or anywhere else).
 
-8. (OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon at the upper right of the menu; enter the name "drives" (no quotation marks) to create a folder named drives at the same level as the folder named drive_c. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named "drive_d"; repeat with "drive_e" if you want a drive E:
+### Add drive letters
 
-9. Close the file manager and open the Terminal again. Enter these commands:
+8. (OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon at the upper right of the menu; enter the name "drives" (no quotation marks) to create a folder named drives at the same level as the folder named drive_c. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named "drive_d"; repeat with "drive_e" if you want a drive E:. Close the file manager.
+
+### Modify dosemu2 configuration
+
+9. Open the Terminal again. Enter these commands:
 
 `cd ~/`   
 `cp -i /etc/dosemu/dosemu.conf ~/`  
@@ -50,11 +56,15 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 `$_hdimage = "+0 drives/* -18 +1"`
 
-If you created two additional drives in step 8, this will cause them to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. Save and close the file.
+If you created two additional drives in step 8, this will cause them to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) Save and close the file.
+
+### Install a printer
 
 11. (OPTIONAL). To install a printer, click Activities, search for Printers, and select Printers. When the Printers window opens, click Add a Printer. When CUPS-BRF-Printer appears, ignore it, and enter the address of a network in the field at the bottom of the dialog box (for example, http://192.168.1.99). Your printer may appear with two or more different names; choose the friendliest name and click Add.
 
 When the printer appears in the printer list, click on the gear icon and add a checkmark next to Use Printer by Default. You may want to look other options on this menu. When you are done, close the Printers window.
+
+### Replace the icon
 
 12. (OPTIONAL.) If you don't like the default dosemu icon, download this file to your Downloads folder:
 
@@ -65,6 +75,8 @@ Then, open the terminal and enter this command:
 `sudo cp -i ~/Downloads/dosemu.xpm /usr/share/dosemu/icons`
 
 You will need to log out and in again to see the new icon.
+
+### Create an autoexec.bat
 
 13. (OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can do this at the dosemu2 prompt by entering commands like this
 
