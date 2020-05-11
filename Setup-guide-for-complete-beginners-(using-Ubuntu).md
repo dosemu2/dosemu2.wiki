@@ -78,7 +78,7 @@ You will need to log out and in again to see the new icon.
 
 ### Create an autoexec.bat
 
-13. (OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create and add to the fileat the dosemu2 prompt by entering commands like this
+13. (OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create and add to the file from the dosemu2 prompt by entering commands like this
 
 `echo CD WP51>C:\USERHOOK.BAT`  
 `echo WP>>C:\USERHOOK.BAT`
