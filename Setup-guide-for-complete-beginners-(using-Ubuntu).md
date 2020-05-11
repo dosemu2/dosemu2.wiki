@@ -6,9 +6,9 @@ This procedure has been tested on Ubuntu 20.04, and applies ONLY to Ubuntu 20.04
 
 2. Click on the Terminal icon in the sidebar and enter these commands, responding to any prompts as they appear (you will need to enter your password):
 
-`sudo add-apt-repository ppa:dosemu2/ppa`
-`sudo apt update`
-`sudo apt install dosemu2`
+`sudo add-apt-repository ppa:dosemu2/ppa`  
+`sudo apt update`  
+`sudo apt install dosemu2`  
 
 3. Exit the Terminal.
 
@@ -24,8 +24,8 @@ This procedure has been tested on Ubuntu 20.04, and applies ONLY to Ubuntu 20.04
 
 9. Close the file manager and open the Terminal again. Enter these commands:
 
-`cd ~/`
-`cp -i /etc/dosemu/dosemu.conf ~/`
+`cd ~/`   
+`cp -i /etc/dosemu/dosemu.conf ~/`  
 `mv -i dosemu.conf .dosemurc`
 
 (Notice the dot in the third line.) This will made a user-editable copy of the dosemu2 configuration file. 
@@ -68,7 +68,7 @@ You will need to log out and in again to see the new icon.
 
 13. (OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can do this at the dosemu2 prompt by entering commands like this
 
-`echo CD WP51>C:\USERHOOK.BAT`
+`echo CD WP51>C:\USERHOOK.BAT`  
 `echo WP>>C:\USERHOOK.BAT`
 
 Notice the two greater-than signs in the second line. When you restart dosemu, these commands will run automatically.
