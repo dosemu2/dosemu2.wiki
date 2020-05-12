@@ -34,6 +34,8 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 (OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name "drives" (no quotation marks) to create a folder named drives at the same level as the folder named drive_c. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named "drive_d"; repeat with "drive_e" if you want a drive E:. Close the file manager.
 
+See below for assigning a Linux directory (for example, your home folder) to a dosemu drive letter.
+
 ### Modify dosemu2 configuration
 
 Open the Terminal again. Enter these commands:
@@ -58,7 +60,13 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) 
 
-If you cannot use kvm as described above, and you plan to run WordPerfect for DOS 6.x, find the line that reads
+You may also assign a Linux directory as a dosemu drive letter. For example, if you wanted to assign your Linux home directory as drive H:, use this syntax (replacing YOURUSERNAME with your user name):
+
+`$_hdimage = "+0 -4 /home/YOURUSERNAME/ +1"`
+
+This will assign drive_c as drive C:, then skip four drive letters and assign your home folder as drive H:.
+
+_If you cannot use kvm as described above,_ and you plan to run WordPerfect for DOS 6.x, find the line that reads
 
 `# $_cpu_emu = “off” `
 
