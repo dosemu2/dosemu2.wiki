@@ -40,14 +40,6 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 `gedit ~/.dosemurc`
 
-If you plan to run WordPerfect for DOS 6.x find the line that reads
-
-`# $_cpu_emu = “off” `
-
-and change it by removing the comment (#) at the start and changing the rest of the line to read
-
-`$_cpu_emu = “vm86sim”`
-
 If you created additional drive letters in step 8, then find the line that reads
 
 `# $_hdimage = "+0 +1"`
@@ -56,7 +48,19 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 `$_hdimage = "+0 drives/* -18 +1"`
 
-If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) Save and close the file.
+If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) 
+
+If you plan to run WordPerfect for DOS 6.x, do one of two things. Either (1) find the line that reads
+
+`# $_cpu_emu = “off” `
+
+and change it by removing the comment (#) at the start and changing the rest of the line to read
+
+`$_cpu_emu = “vm86sim”`
+
+or (2) install KVM as described on this page: https://help.ubuntu.com/community/KVM/Installation
+
+When you have finished modifying the configuration files, save and close it.
 
 ### Install a printer
 
