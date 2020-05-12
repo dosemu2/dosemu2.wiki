@@ -26,13 +26,17 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 7. In the file manager sidebar, navigate to your Home folder and, in the list of folders inside the Home folder, click on .dosemu (note the initial dot) to open it. The folder named drive_c is the C: drive in dosemu2. You can copy files or folders in that folder (perhaps dragging them from your Downloads folder or anywhere else).
 
+8. At any time, you can update dosemu (and all other updatable packages) to the latest version by entering this commands in the Terminal:
+
+`sudo apt upgrade`
+
 ### Add drive letters
 
-8. (OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name "drives" (no quotation marks) to create a folder named drives at the same level as the folder named drive_c. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named "drive_d"; repeat with "drive_e" if you want a drive E:. Close the file manager.
+(OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name "drives" (no quotation marks) to create a folder named drives at the same level as the folder named drive_c. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named "drive_d"; repeat with "drive_e" if you want a drive E:. Close the file manager.
 
 ### Modify dosemu2 configuration
 
-9. Open the Terminal again. Enter these commands:
+Open the Terminal again. Enter these commands:
 
 `cd ~/`   
 `cp -i /etc/dosemu/dosemu.conf ~/`  
@@ -40,7 +44,7 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 (Notice the dot in the third line.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. 
 
-10. (OPTIONAL.) Still in the Terminal, enter (and keep in mind the dot in the filename):
+(OPTIONAL.) Still in the Terminal, enter (and keep in mind the dot in the filename):
 
 `gedit ~/.dosemurc`
 
@@ -66,13 +70,13 @@ When you have finished modifying the configuration file, save and close it.
 
 ### Install a printer
 
-11. (OPTIONAL). To install a printer in Ubuntu Linux, click Activities, search for Printers, and select Printers. When the Printers window opens, click Add a Printer. When CUPS-BRF-Printer appears, ignore it, and enter the address of a network in the field at the bottom of the dialog box (for example, http://192.168.1.99). Your printer may appear with two or more different names; choose the friendliest name and click Add.
+(OPTIONAL). To install a printer in Ubuntu Linux, click Activities, search for Printers, and select Printers. When the Printers window opens, click Add a Printer. When CUPS-BRF-Printer appears, ignore it, and enter the address of a network in the field at the bottom of the dialog box (for example, http://192.168.1.99). Your printer may appear with two or more different names; choose the friendliest name and click Add.
 
 When the printer appears in the printer list, click on the gear icon and add a checkmark next to Use Printer by Default. You may want to look other options on this menu. When you are done, close the Printers window.
 
 ### Replace the icon
 
-12. (OPTIONAL.) If you don't like the default dosemu icon, download this file to your Downloads folder:
+(OPTIONAL.) If you don't like the default dosemu icon, download this file to your Downloads folder:
 
 [](http://www.columbia.edu/~em36/wpdos/dosemu.xpm)
 
@@ -84,7 +88,7 @@ You will need to log out and in again to see the new icon.
 
 ### Create an autoexec.bat
 
-13. (OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create and add to the file from the dosemu2 prompt by entering commands like this
+(OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create and add to the file from the dosemu2 prompt by entering commands like this
 
 `echo CD \WP51>C:\USERHOOK.BAT`
 `echo WP>>C:\USERHOOK.BAT`
@@ -93,11 +97,11 @@ Notice the two greater-than signs in the second line. When you restart dosemu, t
 
 `gedit ~/.dosemu/drive_c/userhook.bat`
 
-14. (NOTE.) The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
+_Note:_ The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
 
 ### Change text screen size (interim solution)
 
-15. (OPTIONAL.) _This is an interim solution, subject to future development._ If you want to use text screens with larger sizes than the default 25x80 layout, perform the following steps.
+(OPTIONAL.) _This is an interim solution, subject to future development._ If you want to use text screens with larger sizes than the default 25x80 layout, perform the following steps.
 
 In the Terminal, type this command to edit the dosemu2 configuration file (and note the dot in the filename):
 
