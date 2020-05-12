@@ -60,11 +60,11 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) 
 
-You may also assign a Linux directory as a dosemu drive letter. For example, if you wanted to assign your Linux home directory as drive H:, use this syntax (replacing YOURUSERNAME with your user name):
+You can also assign a Linux directory as a dosemu drive letter. For example, if you wanted to mount your Linux home directory as drive H:, use this syntax (replacing YOURUSERNAME with your user name):
 
 `$_hdimage = "+0 -4 /home/YOURUSERNAME/ +1"`
 
-This will assign drive_c as drive C:, then skip four drive letters and assign your home folder as drive H:.
+This will assign drive_c as drive C:, then skip four drive letters, and assign your home folder as drive H:.
 
 _If you cannot use kvm as described above,_ and you plan to run WordPerfect for DOS 6.x, find the line that reads
 
