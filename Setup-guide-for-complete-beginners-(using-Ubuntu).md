@@ -11,8 +11,12 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 `sudo add-apt-repository ppa:dosemu2/ppa`  
 `sudo apt update`  
 `sudo apt install dosemu2`  
+`sudo apt install qemu-kvm`  
+``` sudo adduser `id -un` kvm ```
+  
+3. Exit the Terminal; log out of your account; log in again.
 
-3. Exit the Terminal.
+(NOTE. Your machine must be kvm-enabled to use qemu-kvm; if you are running Ubuntu in a VM, enable Nested Virtualization in your VM's settings; if you cannot enable kvm, see the note on WordPerfect 6.x in step 10 below.)
 
 4.  Click on Activities again, search for dosemu; when the DOS emulator icon appears, right-click on it and select Add to Favorites from the pop-up menu.
 
@@ -50,15 +54,13 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) 
 
-If you plan to run WordPerfect for DOS 6.x, do one of two things. Either (1) find the line that reads
+If you cannot use kvm as described above, and you plan to run WordPerfect for DOS 6.x, find the line that reads
 
 `# $_cpu_emu = “off” `
 
 and change it by removing the comment (#) at the start and changing the rest of the line to read
 
 `$_cpu_emu = “vm86sim”`
-
-or (2) install qemu-kvm as described on this page (only qemu-kvm is needed; not the other packages listed): https://help.ubuntu.com/community/KVM/Installation
 
 When you have finished modifying the configuration file, save and close it.
 
