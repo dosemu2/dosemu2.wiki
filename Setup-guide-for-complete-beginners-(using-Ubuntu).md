@@ -60,7 +60,7 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 or (2) install KVM as described on this page: https://help.ubuntu.com/community/KVM/Installation
 
-When you have finished modifying the configuration files, save and close it.
+When you have finished modifying the configuration file, save and close it.
 
 ### Install a printer
 
