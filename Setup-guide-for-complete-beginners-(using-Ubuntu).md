@@ -58,7 +58,7 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 `$_cpu_emu = “vm86sim”`
 
-or (2) install KVM as described on this page: https://help.ubuntu.com/community/KVM/Installation
+or (2) install qemu-kvm as described on this page (only qemu-kvm is needed; not the other packages listed): https://help.ubuntu.com/community/KVM/Installation
 
 When you have finished modifying the configuration file, save and close it.
 
