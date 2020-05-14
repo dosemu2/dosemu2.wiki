@@ -107,6 +107,37 @@ Notice the two greater-than signs in the second line. When you restart dosemu, t
 
 _Note:_ The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
 
+### Create default and application-specific desktop shortcuts
+
+(OPTIONAL.) You can create a desktop shortcut for dosemu, or application-specific desktop shortcuts. For example, if you want to create a desktop shortcut that runs dosemu in the same way that the icon in the sidebar runs it, enter this command in the Terminal:
+
+`cp /usr/share/applications/dosemu.desktop ~/Desktop`
+
+Right-click on the dosemu.desktop icon on your desktop and select Allow Launching.
+
+To create an application-specific desktop shortcut, for example, to WordPerfect for DOS, enter a command like this in the Terminal:
+
+`cp /usr/share/applications/dosemu.desktop ~/Desktop/WPDOS.desktop`
+
+Right-click on the WPDOS.desktop icon on your desktop and select Allow Launching. Then right-click on the icon again and choose Open With Other Application; from the menu, choose Text Editor. When the file opens, change line 2 to read something like:
+
+`Name=WordPerfect`
+
+and change line 6 by adding " -E " (no quotation marks) followed by the DOS path to your application, double-escaping the backslashes (that is, use three backslashes instead of one), like this:
+
+`Exec=/usr/bin/dosemu -E c:\\\wp51\\\wp.com`
+
+If you want dosemu to remain open after running your application add " -T" (no quotation marks) after the path.
+
+Alternatively, you can use the " -K " switch (no quotation marks) followed by the unix path; use $HOME instead of "~" and match the lower-case or upper-case pathnames in Linux, like this:
+
+`Exec=/usr/bin/dosemu -K $HOME/.dosemu/drive_c/WP51/WP.COM`
+
+Again, you can use the -T switch to make dosemu remain open after closing the application.
+
+
+
+
 ### Change text screen size (interim solution)
 
 (OPTIONAL.) _This is an interim solution, subject to future development._ If you want to use text screens with larger sizes than the default 25x80 layout, perform the following steps.
