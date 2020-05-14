@@ -22,9 +22,9 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 5. Click once on the dosemu2 icon on the sidebar; dosemu2 will open; enter the command "exitemu" (no quotation marks) to close it.
 
-6. Open the file manager from the file-folder icon in the sidebar. Click on the options menu on the toolbar (the "hamburger" or three-line icon), and select Show Hidden Files.
+6. Click on the desktop icon with your home folder to open it (or open the Nautilus file manager from the file-folder icon in the sidebar and click on the Home folder in the sidebar). Click on the options menu on the toolbar (the "hamburger" or three-line icon), and select Show Hidden Files.
 
-7. In the file manager sidebar, navigate to your Home folder and, in the list of folders inside the Home folder, click on .dosemu (note the initial dot) to open it. The folder named drive_c is the C: drive in dosemu2. You can copy files or folders in that folder (perhaps dragging them from your Downloads folder or anywhere else).
+7. In the folders shown inside the Home folder, click on .dosemu (note the initial dot) to open it. The folder named drive_c is the C: drive in dosemu2. You can copy files or folders in that folder (perhaps dragging them from your Downloads folder or anywhere else).
 
 8. At any time, you can update dosemu (and all other updatable packages) to the latest version by entering this commands in the Terminal:
 
@@ -50,7 +50,7 @@ Open the Terminal again. Enter these commands:
 
 `gedit ~/.dosemurc`
 
-If you created additional drive letters in step 8, then find the line that reads
+If you created additional drive letters in step 8, then find the line (around 117) that reads
 
 `# $_hdimage = "+0 +1"`
 
