@@ -20,11 +20,11 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 4.  Click on Activities again, search for dosemu; when the DOS emulator icon appears, right-click on it and select Add to Favorites from the pop-up menu.
 
-5. Click once on the dosemu2 icon on the sidebar; dosemu2 will open; enter the command "exitemu" (no quotation marks) to close it.
+5. Click once on the dosemu2 icon on the sidebar; dosemu2 will open; enter the command `exitemu` to close it.
 
 6. Click on the desktop icon with your home folder to open it (or open the Nautilus file manager from the file-folder icon in the sidebar and click on the Home folder in the sidebar). Click on the options menu on the toolbar (the "hamburger" or three-line icon), and select Show Hidden Files.
 
-7. In the folders shown inside the Home folder, click on .dosemu (note the initial dot) to open it. The folder named drive_c is the C: drive in dosemu2. You can copy files or folders in that folder (perhaps dragging them from your Downloads folder or anywhere else).
+7. In the folders shown inside the Home folder, click on `.dosemu` (note the initial dot) to open it. The folder named `drive_c` is the C: drive in dosemu2. You can copy files or folders in that folder (perhaps dragging them from your Downloads folder or anywhere else).
 
 8. At any time, you can update dosemu (and all other updatable packages) to the latest version by entering this commands in the Terminal:
 
@@ -32,7 +32,7 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 ### Add drive letters
 
-(OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name "drives" (no quotation marks) to create a folder named drives at the same level as the folder named drive_c. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named "drive_d"; repeat with "drive_e" if you want a drive E:. Close the file manager.
+(OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name `drives` to create a folder named `drives` at the same level as the folder named `drive_c`. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named `drive_d`; repeat with `drive_e` if you want a drive E:, etc. Close the file manager.
 
 See below for assigning a Linux directory (for example, your home folder) to a dosemu drive letter.
 
@@ -60,11 +60,11 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) 
 
-You can also assign a Linux directory as a dosemu drive letter. For example, if you wanted to mount your Linux home directory as drive H:, use this syntax (replacing YOURUSERNAME with your user name):
+You can also assign a Linux directory as a dosemu2 drive letter. For example, if you wanted to mount your Linux home directory as drive H:, use this syntax (replacing `YOURUSERNAME` with your user name):
 
 `$_hdimage = "+0 -4 /home/YOURUSERNAME/ +1"`
 
-This will assign drive_c as drive C:, then skip four drive letters, and assign your home folder as drive H:.
+This will assign `drive_c` as drive C:, then skip four drive letters, and assign your home folder as drive H:.
 
 _If you cannot use kvm as described above,_ and you plan to run WordPerfect for DOS 6.x, find the line that reads
 
@@ -80,7 +80,7 @@ When you have finished modifying the configuration file, save and close it.
 
 (OPTIONAL). To install a printer in Ubuntu Linux, click Activities, search for Printers, and select Printers. When the Printers window opens, click Add a Printer. When CUPS-BRF-Printer appears, ignore it, and enter the address of a network in the field at the bottom of the dialog box (for example, http://192.168.1.99). Your printer may appear with two or more different names; choose the friendliest name and click Add.
 
-When the printer appears in the printer list, click on the gear icon and add a checkmark next to Use Printer by Default. You may want to look other options on this menu. When you are done, close the Printers window.
+When the printer appears in the printer list, click on the gear icon and add a check mark next to Use Printer by Default. You may want to look other options on this menu. When you are done, close the Printers window.
 
 ### Replace the icon
 
@@ -105,7 +105,7 @@ Notice the two greater-than signs in the second line. When you restart dosemu, t
 
 `gedit ~/.dosemu/drive_c/userhook.bat`
 
-_Note:_ The autoexec.bat used by default for dosemu is /usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat . You can edit it by opening it with "sudo gedit [filename]" in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
+_Note:_ The autoexec.bat used by default for dosemu is `/usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat`. You can edit it by opening it with `sudo gedit [filename]` in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
 
 ### Create default and application-specific desktop shortcuts
 
@@ -129,7 +129,7 @@ and change line 6 by adding " -E " (no quotation marks) followed by the DOS path
 
 If you want dosemu to remain open after running your application add " -T" (no quotation marks) after the path.
 
-Alternatively, you can use the " -K " switch (no quotation marks) followed by the unix path; use $HOME instead of "~" and match the lower-case or upper-case pathnames in Linux, like this:
+Alternatively, you can use the " -K " switch (no quotation marks) followed by the unix path; use $HOME instead of "~" and match the lower-case or upper-case path names in Linux, like this:
 
 `Exec=/usr/bin/dosemu -K $HOME/.dosemu/drive_c/WP51/WP.COM`
 
@@ -156,7 +156,7 @@ and change it by removing the comment at the start of the line (#) and changing 
 
 Save and close the file.
 
-Then download this mode.com file (from the old dosemu-freedos project) to your Downloads folder:
+Then download this `mode.com` file (from the old dosemu-freedos project) to your Downloads folder:
 
 [mode.com](http://www.columbia.edu/~em36/wpdos/mode.com)
 
@@ -172,6 +172,39 @@ Now start dosemu2. At the command prompt, you can enter commands like these (ass
 `c:\mode con lines=43 cols=132`
 `c:\mode con lines=50 cols=132`
 
-Not all combinations work correctly, and some require a "cls" command before the screen becomes usable. For other possibilities, enter:
+Not all combinations work correctly, and some require a `cls` command before the screen becomes usable. For other possibilities, enter:
 
 `c:\mode /?`
+
+### Send PCL output to PDF or printer
+
+Many DOS applications produced PCL printer code, not the PostScript code that is mostly standard on Linux. To set up dosemu to sen PCL printer output to either a PDF file or an actual printer, do the following in the Terminal:
+
+`sudo apt install autoconf`
+
+Download and extract the GhostPDL source code from https://ghostscript.com/download/gpdldnld.html
+
+From the top level of the extracted files, enter these commands in the terminal:
+
+`./autogen.sh`  
+`./configure`  
+`make`  
+`sudo make install`
+
+This will install `gpcl6` (and also `gxps`, which you don't need) in `/usr/local/bin`.
+
+Again in the terminal, enter
+
+`gedit ~/.dosemurc`
+
+and find the line that begins `# $_lpt1` etc. To print from a DOS application (using a PCL driver) to your default Linux printer, replace that line with:
+
+`$_lpt1 = "/usr/local/bin/gpcl6 -dBATCH -dNOPAUSE -sDEVICE=ps2write -sOutputFile=%pipe%lpr -"`
+
+Save and close the .dosemurc file. When you print to LPT1 from your DOS application, the output will print to your default Linux printer.
+
+If you want to create PDF files from a DOS application that uses a PCL driver, make a folder named `PDF` in your Home folder. Then open .dosemurc again for editing, and find the line in .dosemurc that begins `# $_lpt2` etc. Replace that line with:
+
+`$_lpt2 = "/usr/local/bin/gpcl6 -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -o $HOME/PDF/$(date +%Y-%m-%d-%H:%M:%S).pdf -"`
+
+Save and close the file. When you print to LPT2 from a DOS application that uses a PCL driver a PDF will be created in your PDF folder, with a filename based on the date and time of printing.
