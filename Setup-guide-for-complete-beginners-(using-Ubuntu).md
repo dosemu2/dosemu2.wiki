@@ -86,7 +86,7 @@ When the printer appears in the printer list, click on the gear icon and add a c
 
 (OPTIONAL.) If you don't like the default dosemu icon, download this file to your Downloads folder:
 
-[](http://www.columbia.edu/~em36/wpdos/dosemu.xpm)
+[dosemu.xpm](http://www.columbia.edu/~em36/wpdos/dosemu.xpm)
 
 Then, open the terminal and enter this command:
 
