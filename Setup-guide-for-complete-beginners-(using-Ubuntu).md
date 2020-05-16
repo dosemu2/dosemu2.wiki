@@ -172,13 +172,28 @@ This puts the file in the root directory of your C: drive, but of course you can
 
 Now start dosemu2. At the command prompt, you can enter commands like these (assuming that mode.com is in C:\):
 
-`c:\mode con lines=50 cols=80`
+`c:\mode con lines=60 cols=80`
 `c:\mode con lines=43 cols=132`
-`c:\mode con lines=50 cols=132`
+`c:\mode con lines=50 cols=132`  
+`c:\mode con lines=600 cols=132`
 
 Not all combinations work correctly, and some require a `cls` command before the screen becomes usable. For other possibilities, enter:
 
 `c:\mode /?`
+
+You may also want to download this vmode.exe file and add it to the same folder with mode.com:
+
+[vmode.exe](http://www.columbia.edu/~em36/wpdos/vmode.exe)
+
+This program enables additional video modes using the hex number of the mode. For example, for 80x30, enter
+
+`vmode 50`
+
+and for 80x43, enter
+
+`vmode 51`
+
+You may want to experiment with other mode numbers.
 
 ### Send PCL output to PDF or printer
 
