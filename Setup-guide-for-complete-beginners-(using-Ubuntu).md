@@ -2,6 +2,8 @@ A few posts here have asked for help in setting up dosemu2. Here is a guide for 
 
 This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not work with other Ubuntu versions, and will absolutely not work with non-Ubuntu-based distros.
 
+Note: `dosemu2` is the name of the package, but you launch it in the Linux terminal or elsewhere with the command `dosemu`.
+
 ### Initial installation
 
 1. Click on Activities, search for Terminal; when the Terminal icon appears, right-click on it and select Add to Favorites from the pop-up menu. You can press Esc to exit the Activities menu.
@@ -26,7 +28,7 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 7. In the folders shown inside the Home folder, click on `.dosemu` (note the initial dot) to open it. The folder named `drive_c` is the C: drive in dosemu2. You can copy files or folders in that folder (perhaps dragging them from your Downloads folder or anywhere else).
 
-8. At any time, you can update dosemu (and all other updatable packages) to the latest version by entering this commands in the Terminal:
+8. At any time, you can update dosemu2 (and all other updatable packages) to the latest version by entering this commands in the Terminal:
 
 `sudo apt upgrade`
 
@@ -34,7 +36,7 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 (OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name `drives` to create a folder named `drives` at the same level as the folder named `drive_c`. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named `drive_d`; repeat with `drive_e` if you want a drive E:, etc. Close the file manager.
 
-See below for assigning a Linux directory (for example, your home folder) to a dosemu drive letter.
+See below for assigning a Linux directory (for example, your home folder) to a dosemu2 drive letter.
 
 ### Modify dosemu2 configuration
 
@@ -84,7 +86,7 @@ When the printer appears in the printer list, click on the gear icon and add a c
 
 ### Replace the icon
 
-(OPTIONAL.) If you don't like the default dosemu icon, download this file to your Downloads folder:
+(OPTIONAL.) If you don't like the default dosemu2 icon, download this file to your Downloads folder:
 
 [dosemu.xpm](http://www.columbia.edu/~em36/wpdos/dosemu.xpm)
 
@@ -101,15 +103,15 @@ You will need to log out and in again to see the new icon.
 `echo CD \WP51>C:\USERHOOK.BAT`
 `echo WP>>C:\USERHOOK.BAT`
 
-Notice the two greater-than signs in the second line. When you restart dosemu, these commands will run automatically. Of course, you can create or edit this file in a text editor, for example, by entering this command in the Terminal:
+Notice the two greater-than signs in the second line. When you restart dosemu2, these commands will run automatically. Of course, you can create or edit this file in a text editor, for example, by entering this command in the Terminal:
 
 `gedit ~/.dosemu/drive_c/userhook.bat`
 
-_Note:_ The autoexec.bat used by default for dosemu is `/usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat`. You can edit it by opening it with `sudo gedit [filename]` in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
+_Note:_ The autoexec.bat used by default for dosemu2 is `/usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat`. You can edit it by opening it with `sudo gedit [filename]` in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
 
 ### Create default and application-specific desktop shortcuts
 
-(OPTIONAL.) You can create a desktop shortcut for dosemu, or application-specific desktop shortcuts. For example, if you want to create a desktop shortcut that runs dosemu in the same way that the icon in the sidebar runs it, enter this command in the Terminal:
+(OPTIONAL.) You can create a desktop shortcut for dosemu2, or application-specific desktop shortcuts. For example, if you want to create a desktop shortcut that runs dosemu2 in the same way that the icon in the sidebar runs it, enter this command in the Terminal:
 
 `cp /usr/share/applications/dosemu.desktop ~/Desktop`
 
@@ -127,13 +129,13 @@ and change line 6 by adding " -E " (no quotation marks) followed by the DOS path
 
 `Exec=/usr/bin/dosemu -E c:\\\wp51\\\wp.com`
 
-If you want dosemu to remain open after running your application add " -T" (no quotation marks) after the path.
+If you want dosemu2 to remain open after running your application add " -T" (no quotation marks) after the path.
 
 Alternatively, you can use the " -K " switch (no quotation marks) followed by the unix path; use $HOME instead of "~" and match the lower-case or upper-case path names in Linux, like this:
 
 `Exec=/usr/bin/dosemu -K $HOME/.dosemu/drive_c/WP51/WP.COM`
 
-Again, you can use the -T switch to make dosemu remain open after closing the application.
+Again, you can use the -T switch to make dosemu2 remain open after closing the application.
 
 
 
@@ -197,7 +199,7 @@ You may want to experiment with other mode numbers.
 
 ### Send PCL output to PDF or printer
 
-Many DOS applications produced PCL printer code, not the PostScript code that is mostly standard on Linux. To set up dosemu to sen PCL printer output to either a PDF file or an actual printer, do the following in the Terminal:
+Many DOS applications produced PCL printer code, not the PostScript code that is mostly standard on Linux. To set up dosemu2 to send PCL printer output to either a PDF file or an actual printer, do the following in the Terminal:
 
 `sudo apt install autoconf`
 
