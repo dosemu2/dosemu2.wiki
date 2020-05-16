@@ -168,7 +168,6 @@ When dosemu2 opens enter the command
 
 Then you can change the text screen size or type with these commands (using decimal numbers for video modes):
 
-`xmode -mode 7`    [this sets the screen to 25-line mode mono]  
 `xmode -mode 80`    [this sets the screen to 80x30]  
 `xmode -mode 81`    [this sets the screen to 80x43]  
 `xmode -mode 82`    [this sets the screen to 80x60]  
@@ -176,6 +175,14 @@ Then you can change the text screen size or type with these commands (using deci
 `xmode -mode 84`    [this sets the screen to 132x30]  
 `xmode -mode 85`    [this sets the screen to 132x43]  
 `xmode -mode 86`    [this sets the screen to 132x60]  
+
+Also, to switch back to standard VGA 80x25, enter
+
+`xmode -mode 3` 
+
+and for 25-line mode mono, enter:
+
+`xmode -mode 7`
 
 For convenience, you may also want to download this `mode.com` file (from the old dosemu-freedos project) to your Downloads folder:
 
