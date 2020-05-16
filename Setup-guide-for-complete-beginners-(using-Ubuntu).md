@@ -158,11 +158,7 @@ and change it by removing the comment at the start of the line (#) and changing 
 
 Save and close the file.
 
-Alternatively, if you do not want to make this change semi-permanently, start dosemu2 from a terminal (or desktop launcher) with the -X switch, like this:
-
-`dosemu -X`
-
-When dosemu2 opens enter the command
+Alternatively, if you do not want to make this change in the configuration file, but only when you run a command in dosemu2, then, at the dosemu2 command prompt enter
 
 `xmode -font vga`
 
