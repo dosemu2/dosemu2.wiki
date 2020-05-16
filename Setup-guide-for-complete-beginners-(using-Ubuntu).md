@@ -174,10 +174,10 @@ This puts the file in the root directory of your C: drive, but of course you can
 
 Now start dosemu2. At the command prompt, you can enter commands like these (assuming that mode.com is in C:\):
 
-`c:\mode con lines=60 cols=80`
-`c:\mode con lines=43 cols=132`
-`c:\mode con lines=50 cols=132`  
-`c:\mode con lines=600 cols=132`
+`c:\mode con lines=60 cols=80`   
+`c:\mode con lines=43 cols=132`  
+`c:\mode con lines=50 cols=132`   
+`c:\mode con lines=60 cols=132`  
 
 Not all combinations work correctly, and some require a `cls` command before the screen becomes usable. For other possibilities, enter:
 
