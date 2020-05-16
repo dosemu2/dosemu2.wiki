@@ -140,29 +140,8 @@ Again, you can use the -T switch to make dosemu2 remain open after closing the a
 
 
 
-### Change text screen size (interim solution)
-
-(OPTIONAL.) _This is an interim solution, subject to future development._ If you want to use text screens with larger sizes than the default 25x80 layout, perform the following steps.
-
-In the Terminal, type this command to edit the dosemu2 configuration file (and note the dot in the filename):
-
-`gedit ~/.dosemurc`
-
-Find the line that reads
-
-`# $_X_font = ""`
-
-and change it by removing the comment at the start of the line (#) and changing the rest to read
-
-`$_X_font = "vga"`
-
-Save and close the file.
-
-Alternatively, if you do not want to make this change in the configuration file, but only when you run a command in dosemu2, then, at the dosemu2 command prompt enter
-
-`xmode -font vga`
-
-Then you can change the text screen size or type with these commands (using decimal numbers for video modes):
+### Change text screen size
+At the dosemu2 command prompt, you can change the text screen size or type with these commands (using decimal numbers for video modes):
 
 `xmode -mode 80`    [this sets the screen to 80x30]  
 `xmode -mode 81`    [this sets the screen to 80x43]  
