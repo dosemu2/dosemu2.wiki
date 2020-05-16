@@ -156,7 +156,11 @@ and change it by removing the comment at the start of the line (#) and changing 
 
 Save and close the file.
 
-Then download this `mode.com` file (from the old dosemu-freedos project) to your Downloads folder:
+Alternatively, if you do not want to make this change semi-permanently, start dosemu2 from a terminal (or desktop launcher) with the -X switch, like this:
+
+`dosemu -X`
+
+Download this `mode.com` file (from the old dosemu-freedos project) to your Downloads folder:
 
 [mode.com](http://www.columbia.edu/~em36/wpdos/mode.com)
 
