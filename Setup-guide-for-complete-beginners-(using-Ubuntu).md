@@ -167,7 +167,7 @@ This reports the current video mode with its hex number, and the number of lines
 
 `mode con lines=60 cols=80`
 
-Not all combinations work correctly, and some require a `cls` command before the screen becomes usable. For other possibilities, enter:
+For other possibilities, enter:
 
 `mode con /?`
 
