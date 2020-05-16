@@ -162,40 +162,32 @@ Alternatively, if you do not want to make this change semi-permanently, start do
 
 `dosemu -X`
 
-Download this `mode.com` file (from the old dosemu-freedos project) to your Downloads folder:
+When dosemu2 opens enter the command
+
+`xmode -font vga`
+
+Then you can change the text screen size or type with these commands (using decimal numbers for video modes):
+
+`xmode -mode 7`    [this sets the screen to 25-line mode mono]  
+`xmode -mode 80`    [this sets the screen to 80x30]  
+`xmode -mode 81`    [this sets the screen to 80x43]  
+`xmode -mode 82`    [this sets the screen to 80x60]  
+`xmode -mode 83`    [this sets the screen to 132x25]  
+`xmode -mode 84`    [this sets the screen to 132x30]  
+`xmode -mode 85`    [this sets the screen to 132x43]  
+`xmode -mode 86`    [this sets the screen to 132x60]  
+
+For convenience, you may also want to download this `mode.com` file (from the old dosemu-freedos project) to your Downloads folder:
 
 [mode.com](http://www.columbia.edu/~em36/wpdos/mode.com)
 
-Then, in the Terminal, enter this command:
+This reports the current video mode with its hex number, and the number of lines and columns. You may use it to set some combinations of lines and columns, like this:
 
-`cp -i ~/Downloads/mode.com ~/.dosemu/drive_c/mode.com`
-
-This puts the file in the root directory of your C: drive, but of course you can create (for example) a C:\FREEDOS directory and move it there.
-
-Now start dosemu2. At the command prompt, you can enter commands like these (assuming that mode.com is in C:\):
-
-`c:\mode con lines=60 cols=80`   
-`c:\mode con lines=43 cols=132`  
-`c:\mode con lines=50 cols=132`   
-`c:\mode con lines=60 cols=132`  
+`mode con lines=60 cols=80`
 
 Not all combinations work correctly, and some require a `cls` command before the screen becomes usable. For other possibilities, enter:
 
-`c:\mode /?`
-
-You may also want to download this vmode.exe file and add it to the same folder with mode.com:
-
-[vmode.exe](http://www.columbia.edu/~em36/wpdos/vmode.exe)
-
-This program enables additional video modes using the hex number of the mode. For example, for 80x30, enter
-
-`vmode 50`
-
-and for 80x43, enter
-
-`vmode 51`
-
-You may want to experiment with other mode numbers.
+`mode con /?`
 
 ### Send PCL output to PDF or printer
 
