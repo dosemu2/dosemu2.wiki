@@ -4,7 +4,7 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 Note: `dosemu2` is the name of the package, but you launch it in the Linux terminal or elsewhere with the command `dosemu`.
 
-### Initial installation
+### Initial installation (the only essential steps)
 
 All these steps are essential, and will give you a working dosemu2 system. All the remaining sections on this page are optional.
 
