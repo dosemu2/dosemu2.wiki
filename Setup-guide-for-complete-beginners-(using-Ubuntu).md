@@ -96,9 +96,9 @@ Then, open the terminal and enter this command:
 
 You will need to log out and in again to see the new icon.
 
-### Create an autoexec.bat
+### Create an autoexec.bat and config.sys
 
-(OPTIONAL.) To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create and add to the file from the dosemu2 prompt by entering commands like this
+To create a user-level autoxec.bat start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create and add to the file from the dosemu2 prompt by entering commands like this
 
 `echo CD \WP51>C:\USERHOOK.BAT`
 `echo WP>>C:\USERHOOK.BAT`
@@ -107,7 +107,11 @@ Notice the two greater-than signs in the second line. When you restart dosemu2, 
 
 `gedit ~/.dosemu/drive_c/userhook.bat`
 
-_Note:_ The autoexec.bat used by default for dosemu2 is `/usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat`. You can edit it by opening it with `sudo gedit [filename]` in the terminal but you shouldn't need to. The commands in C:\USERHOOK.BAT are run after the default autoexec.bat is finished.
+You can use the same technique to create a config.sys, by using the filename `C:\USERHOOK.SYS`. 
+
+_Note:_ The autoexec.bat used by default for dosemu2 is `/usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat`. You can edit it by opening it with `sudo gedit [filename]` in the terminal but you shouldn't need to. The commands in `C:\USERHOOK.BAT` are run after the default autoexec.bat is finished. Similarly, the config.sys used by default for dosemu2 is `/usr/share/dosemu/dosemu2-cmds-0.2/fdppconf.sys`, and the items in `C:\USERHOOK.SYS` are processed after the default config.sys has been processed.
+
+
 
 ### Create default and application-specific desktop shortcuts
 
