@@ -1,10 +1,12 @@
-A few posts here have asked for help in setting up dosemu2. Here is a guide for complete beginners, suitable for people who have never used Linux, but recently installed Ubuntu and want to run DOS applications. Any experienced Linux user will NOT need most of these instructions, but complete beginners may find them useful.
+A few posts here have asked for help in setting up dosemu2. Here is a guide for complete beginners, suitable for people who have never used Linux, but recently installed Ubuntu and want to run DOS applications. Any experienced Linux user will NOT need most of these instructions, but complete beginners may find them useful. Many of these procedures are optional; you may not need to install a printer, change screen size, add drive letters, create a config.sys or autoexec.bat, etc., etc.
 
 This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not work with other Ubuntu versions, and will absolutely not work with non-Ubuntu-based distros.
 
 Note: `dosemu2` is the name of the package, but you launch it in the Linux terminal or elsewhere with the command `dosemu`.
 
 ### Initial installation
+
+All these steps are essential, and will give you a working dosemu2 system. All the remaining sections on this page are optional.
 
 1. Click on Activities, search for Terminal; when the Terminal icon appears, right-click on it and select Add to Favorites from the pop-up menu. You can press Esc to exit the Activities menu.
 
@@ -34,7 +36,7 @@ Note: `dosemu2` is the name of the package, but you launch it in the Linux termi
 
 ### Add drive letters
 
-(OPTIONAL) If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name `drives` to create a folder named `drives` at the same level as the folder named `drive_c`. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named `drive_d`; repeat with `drive_e` if you want a drive E:, etc. Close the file manager.
+If you want to have more than one available drive in your system (for example, drives D: and E:), then click on the options button again, and then click on the "new folder" icon (the icon with the folder and plus sign near the top of the menu); enter the name `drives` to create a folder named `drives` at the same level as the folder named `drive_c`. Click on the drives folder to open it;  when you are in the empty drives folder, click on the options button again, click on the "new folder" icon and create a folder named `drive_d`; repeat with `drive_e` if you want a drive E:, etc. Close the file manager.
 
 See below for assigning a Linux directory (for example, your home folder) to a dosemu2 drive letter.
 
@@ -48,7 +50,7 @@ Open the Terminal again. Enter these commands:
 
 (Notice the dot in the third line.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. 
 
-(OPTIONAL.) Still in the Terminal, enter (and keep in mind the dot in the filename):
+Still in the Terminal, enter (and keep in mind the dot in the filename):
 
 `gedit ~/.dosemurc`
 
@@ -80,13 +82,13 @@ When you have finished modifying the configuration file, save and close it.
 
 ### Install a printer
 
-(OPTIONAL). To install a printer in Ubuntu Linux, click Activities, search for Printers, and select Printers. When the Printers window opens, click Add a Printer. When CUPS-BRF-Printer appears, ignore it, and enter the address of a network in the field at the bottom of the dialog box (for example, http://192.168.1.99). Your printer may appear with two or more different names; choose the friendliest name and click Add.
+To install a printer in Ubuntu Linux, click Activities, search for Printers, and select Printers. When the Printers window opens, click Add a Printer. When CUPS-BRF-Printer appears, ignore it, and enter the address of a network in the field at the bottom of the dialog box (for example, http://192.168.1.99). Your printer may appear with two or more different names; choose the friendliest name and click Add.
 
 When the printer appears in the printer list, click on the gear icon and add a check mark next to Use Printer by Default. You may want to look other options on this menu. When you are done, close the Printers window.
 
 ### Replace the icon
 
-(OPTIONAL.) If you don't like the default dosemu2 icon, download this file to your Downloads folder:
+If you don't like the default dosemu2 icon, download this file to your Downloads folder:
 
 [dosemu.xpm](http://www.columbia.edu/~em36/wpdos/dosemu.xpm)
 
@@ -115,7 +117,7 @@ _Note:_ The autoexec.bat used by default for dosemu2 is `/usr/share/dosemu/dosem
 
 ### Create default and application-specific desktop shortcuts
 
-(OPTIONAL.) You can create a desktop shortcut for dosemu2, or application-specific desktop shortcuts. For example, if you want to create a desktop shortcut that runs dosemu2 in the same way that the icon in the sidebar runs it, enter this command in the Terminal:
+You can create a desktop shortcut for dosemu2, or application-specific desktop shortcuts. For example, if you want to create a desktop shortcut that runs dosemu2 in the same way that the icon in the sidebar runs it, enter this command in the Terminal:
 
 `cp /usr/share/applications/dosemu.desktop ~/Desktop`
 
@@ -140,8 +142,6 @@ Alternatively, you can use the " -K " switch (no quotation marks) followed by th
 `Exec=/usr/bin/dosemu -K $HOME/.dosemu/drive_c/WP51/WP.COM`
 
 Again, you can use the -T switch to make dosemu2 remain open after closing the application.
-
-
 
 
 ### Change text screen size
