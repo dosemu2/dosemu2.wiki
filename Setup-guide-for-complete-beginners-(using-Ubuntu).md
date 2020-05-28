@@ -20,7 +20,7 @@ All these steps are essential, and will give you a working dosemu2 system. All t
   
 3. Exit the Terminal; log out of your account; log in again.
 
-(NOTE. Your machine must be kvm-enabled to use qemu-kvm; if you are running Ubuntu in a VM, enable Nested Virtualization in your VM's settings. If for any reason you cannot enable nvm, then dosemu2 will work anyway with many applications, but not with all.)
+(NOTE. Your machine must be kvm-enabled to use qemu-kvm; if you are running Ubuntu in a VM, enable Nested Virtualization in your VM's settings. If for any reason you cannot enable kvm, then dosemu2 may not work with some applications.)
 
 4.  Click on Activities again, search for dosemu; when the DOS emulator icon appears, right-click on it and select Add to Favorites from the pop-up menu.
 
