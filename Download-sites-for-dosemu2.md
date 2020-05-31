@@ -14,6 +14,7 @@ Or simply follow this procedure:
 
 https://copr.fedorainfracloud.org/coprs/stsp/dosemu2/
 
-Perform this step:
+Perform these steps:
 
-`sudo dnf copr enable stsp/dosemu2`
+`sudo dnf copr enable stsp/dosemu2`  
+`sudo dnf install dosemu2`
