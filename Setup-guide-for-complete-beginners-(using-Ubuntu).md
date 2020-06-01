@@ -4,7 +4,7 @@ This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not w
 
 Note: `dosemu2` is the name of the package, but you launch it in the Linux terminal or elsewhere with the command `dosemu`.
 
-**Warning: These instructions apply only to a new system that does not have the original DOSEMU installed. If you use the instructions on a system with the original DOSEMU installed, you may make both the old DOSEMU  and the new dosemu2 unusable.**
+**_Warning:_ These instructions apply only to a new system that does _not_ have the original DOSEMU installed. If you use the instructions on a system with the original DOSEMU installed, you may make both the old DOSEMU  and the new dosemu2 unusable.**
 
 ### Initial installation (the only essential steps)
 
