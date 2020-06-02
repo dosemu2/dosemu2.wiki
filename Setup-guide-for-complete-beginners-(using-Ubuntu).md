@@ -194,7 +194,7 @@ Again in the terminal, enter
 
 `gedit ~/.dosemurc`
 
-and find the line that begins `# $_lpt1` etc. To print from a DOS application (using a PCL driver) to your default Linux printer, replace that line with:
+and find the line that begins `# $_lpt1` etc. To print from a DOS application (using a PCL driver) to your default Linux printer, replace that line with (all on one line):
 
 `$_lpt1 = "/usr/local/bin/gpcl6 -dBATCH -dNOPAUSE -sDEVICE=ps2write -sOutputFile=%pipe%lpr -"`
 
