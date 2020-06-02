@@ -58,7 +58,7 @@ Still in the Terminal, enter (and keep in mind the dot in the filename):
 
 `gedit ~/.dosemurc`
 
-If you created additional drive letters in step 8, then find the line (around 117) that reads
+If you created additional drive letters in the step above, then find the line (around 117) that reads
 
 `# $_hdimage = "+0 +1"`
 
