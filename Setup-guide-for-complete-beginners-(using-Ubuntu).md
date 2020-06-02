@@ -129,7 +129,7 @@ Right-click on the WPDOS.desktop icon on your desktop and select Allow Launching
 
 `Name=WordPerfect`
 
-and change line 6 by adding " -E " (no quotation marks) followed by the DOS path to your application, double-escaping the backslashes (that is, use three backslashes instead of one), like this:
+and change line 6 by adding ` -E ` followed by the DOS path to your application, double-escaping the backslashes (that is, use three backslashes instead of one), like this:
 
 `Exec=/usr/bin/dosemu -E c:\\\wp51\\\wp.com`
 
