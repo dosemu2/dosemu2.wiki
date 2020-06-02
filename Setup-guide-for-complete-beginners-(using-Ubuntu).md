@@ -34,7 +34,7 @@ In the last line above, you **must** use **backticks** (grave accents), as shown
 
 7. In the folders shown inside the Home folder, click on `.dosemu` (note the initial dot) to open it. The folder named `drive_c` is the C: drive in dosemu2. You can copy files or folders into that folder (perhaps dragging them from your Downloads folder or anywhere else).
 
-8. At any time, you can update dosemu2 (and all other updatable packages) to the latest version by entering this commands in the Terminal:
+8. At any time, you can update dosemu2 (and all other updatable packages) to the latest version by entering this command in the Terminal:
 
 `sudo apt upgrade`
 
