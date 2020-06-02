@@ -133,13 +133,13 @@ and change line 6 by adding " -E " (no quotation marks) followed by the DOS path
 
 `Exec=/usr/bin/dosemu -E c:\\\wp51\\\wp.com`
 
-If you want dosemu2 to remain open after running your application add " -T" (no quotation marks) after the path.
+If you want dosemu2 to remain open after running your application add ` -T ` after the path.
 
-Alternatively, you can use the " -K " switch (no quotation marks) followed by the unix path; use $HOME instead of "~" and match the lower-case or upper-case path names in Linux, like this:
+Alternatively, you can use the ` -K ` switch (no quotation marks) followed by the unix path; use `$HOME` instead of `~` and match the lower-case or upper-case path names in Linux, like this:
 
 `Exec=/usr/bin/dosemu -K $HOME/.dosemu/drive_c/WP51/WP.COM`
 
-Again, you can use the -T switch to make dosemu2 remain open after closing the application.
+Again, you can use the ` -T` switch to make dosemu2 remain open after closing the application.
 
 
 ### Change text screen size
