@@ -200,7 +200,7 @@ and find the line that begins `# $_lpt1` etc. To print from a DOS application (u
 
 Save and close the .dosemurc file. When you print to LPT1 from your DOS application, the output will print to your default Linux printer.
 
-If you want to create PDF files from a DOS application that uses a PCL driver, make a folder named `PDF` in your Home folder. Then open .dosemurc again for editing, and find the line in .dosemurc that begins `# $_lpt2` etc. Replace that line with:
+If you want to create PDF files from a DOS application that uses a PCL driver, make a folder named `PDF` in your Home folder. Then open .dosemurc again for editing, and find the line in .dosemurc that begins `# $_lpt2` etc. Replace that line with (all on one line):
 
 `$_lpt2 = "/usr/local/bin/gpcl6 -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -o $HOME/PDF/$(date +%Y-%m-%d-%H:%M:%S).pdf -"`
 
