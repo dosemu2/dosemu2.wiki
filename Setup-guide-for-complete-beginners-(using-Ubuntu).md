@@ -19,6 +19,8 @@ All these steps are essential, and will give you a working dosemu2 system. All t
 `sudo apt install dosemu2`  
 `sudo apt install qemu-kvm`  
 ``` sudo adduser `id -un` kvm ```
+
+In the last line above, you **must** use **backticks** (grave accents), as shown, _not single quotes_!!
   
 3. Exit the Terminal; log out of your account; log in again.
 
