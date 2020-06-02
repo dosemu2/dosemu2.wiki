@@ -74,14 +74,6 @@ You can also assign a Linux directory as a dosemu2 drive letter. For example, if
 
 This will assign `drive_c` as drive C:, then skip four drive letters, and assign your home folder as drive H:.
 
-_If you cannot use kvm as described above,_ and you plan to run WordPerfect for DOS 6.x, find the line that reads
-
-`# $_cpu_emu = “off” `
-
-and change it by removing the comment (#) at the start and changing the rest of the line to read
-
-`$_cpu_emu = “vm86sim”`
-
 When you have finished modifying the configuration file, save and close it.
 
 ### Install a printer
