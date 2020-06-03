@@ -48,8 +48,8 @@ See below for assigning a Linux directory (for example, your home folder) to a d
 
 Open the Terminal again. Enter these commands:
 
-`cd ~/`   
-`cp -i /etc/dosemu/dosemu.conf ~/`  
+`cd ~/.dosemu`   
+`cp -i /etc/dosemu/dosemu.conf ~/.dosemu`  
 `mv -i dosemu.conf .dosemurc`
 
 (Notice the dot in the third line.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. 
