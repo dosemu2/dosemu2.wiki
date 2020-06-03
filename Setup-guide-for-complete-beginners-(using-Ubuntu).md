@@ -54,9 +54,9 @@ Open the Terminal again. Enter these commands:
 
 (Notice the dot in the third line.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. 
 
-Still in the Terminal, enter (and keep in mind the dot in the filename):
+Still in the Terminal, enter (and keep in mind the dots in the folder name and filename):
 
-`gedit ~/.dosemurc`
+`gedit ~/.dosemu/.dosemurc`
 
 If you created additional drive letters in the step above, then find the line (around 117) that reads
 
@@ -192,7 +192,7 @@ This will install `gpcl6` (and also `gxps`, which you don't need) in `/usr/local
 
 Again in the terminal, enter
 
-`gedit ~/.dosemurc`
+`gedit ~/.dosemu/.dosemurc`
 
 and find the line that begins `# $_lpt1` etc. To print from a DOS application (using a PCL driver) to your default Linux printer, replace that line with (all on one line):
 
