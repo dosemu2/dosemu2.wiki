@@ -84,7 +84,7 @@ For convenience, first make certain that you have given your Windows partitions 
 
 In debian-based Linux, either search for the `Disks` command and launch it, or, from a terminal, run the command `gnome-disks` to open the Disks window. If gnome-disks is not installed on your system run `sudo apt install gnome-disk-utility` to install it (notice that the package that you install with this command has a different name from the `gnome-disks` command that you will run.)
 
-In the Disks window, tind the partition that you want to access from dosemu2 and write down its device name and UUID. The device name might be something like `/dev/sda4` and the UUID will be a string of 16 hex digits. For convenience, keep the Disks window open when performing this procedure for the first time.
+In the Disks window, find the partition that you want to access from dosemu2 and write down its device name or, if you prefer, its UUID. The device name might be something like `/dev/sda4` and the UUID will be a string of 16 hex digits. For convenience, keep the Disks window open when performing this procedure for the first time.
 
 Start dosemu2 and enter this command, replacing DEVICENAME (or UUID) with the device name or UUID that you wrote down earlier.
 
@@ -106,7 +106,7 @@ Also note that if you want to remove a mapping made via the lredir command, you 
 
 `lredir -d W:`
 
-You can automate this entire procedure in a separate batch file or include the commands in `C:\USERHOOK.BAT`. For example, your batch file might mount a partition, lredir a folder in the partition, run a DOS application, then umount the partition.
+You can automate this entire procedure in a separate batch file or include the commands in `C:\USERHOOK.BAT`. For example, your batch file might mount a partition, `lredir` a folder in the partition, run a DOS application, then umount the partition.
 
 ### Install a printer
 
