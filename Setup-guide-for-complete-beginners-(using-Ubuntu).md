@@ -17,22 +17,14 @@ All these steps are essential, and will give you a working dosemu2 system. All t
 `sudo add-apt-repository ppa:dosemu2/ppa`  
 `sudo apt update`  
 `sudo apt install dosemu2`  
-`sudo apt install qemu-kvm`  
-``` sudo adduser `id -un` kvm ```
 
-In the last line above, you **must** use **backticks** (grave accents), as shown, _not single quotes_!!
-  
-3. Exit the Terminal; log out of your account; log in again.
+3.  Click on Activities again, search for `dosemu`; an icon labeled `DOS emulator` will appear; right-click on it and select Add to Favorites from the pop-up menu.
 
-(NOTE. Your machine must be kvm-enabled to use qemu-kvm; if you are running Ubuntu in a VM, enable Nested Virtualization in your VM's settings. If for any reason you cannot enable kvm, then dosemu2 may not work with some applications.)
+4. Click once on the dosemu2 icon on the sidebar; dosemu2 will open; enter the command `exitemu` to close it.
 
-4.  Click on Activities again, search for `dosemu`; an icon labeled `DOS emulator` will appear; right-click on it and select Add to Favorites from the pop-up menu.
+5. Click on the desktop icon with your home folder to open it (or open the Nautilus file manager from the file-folder icon in the sidebar and click on the Home folder in the sidebar). Click on the options menu on the toolbar (the "hamburger" or three-line icon), and select Show Hidden Files.
 
-5. Click once on the dosemu2 icon on the sidebar; dosemu2 will open; enter the command `exitemu` to close it.
-
-6. Click on the desktop icon with your home folder to open it (or open the Nautilus file manager from the file-folder icon in the sidebar and click on the Home folder in the sidebar). Click on the options menu on the toolbar (the "hamburger" or three-line icon), and select Show Hidden Files.
-
-7. In the folders shown inside the Home folder, click on `.dosemu` (note the initial dot) to open it. The folder named `drive_c` is the C: drive in dosemu2. You can copy files or folders into that folder (perhaps dragging them from your Downloads folder or anywhere else).
+6. In the folders shown inside the Home folder, click on `.dosemu` (note the initial dot) to open it. The folder named `drive_c` is the C: drive in dosemu2. You can copy files or folders into that folder (perhaps dragging them from your Downloads folder or anywhere else).
 
 8. At any time, you can update dosemu2 (and all other updatable packages) to the latest version by entering this command in the Terminal:
 
