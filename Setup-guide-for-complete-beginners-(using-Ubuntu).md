@@ -109,6 +109,20 @@ If you want dosemu2 to access (for example) an NTFS partition on a dual-boot Lin
 
 For convenience, first make certain that you have given your Windows partitions descriptive labels like "WinDrive" or anything else, and that they do not appear in Windows Explorer as "Local Disk (C:)" or something similar.
 
+This procedure requires that you add one or more Linux commands to your .dosemurc file. In the terminal, enter:
+
+`gedit ~/.dosemu/.dosemurc`
+
+Find the line that begins
+
+`# $_unix_exec = ""`
+
+and edit it by removing the comment mark and adding these commands ("ls" is there for convenience; "gio" is needed for this procedure):
+
+`# $_unix_exec = "/usr/bin/ls /usr/bin/gio"`
+
+Save the file; but you may want to leave it open for further editing.
+
 In debian-based Linux, either search for the `Disks` command and launch it, or, from a terminal, run the command `gnome-disks` to open the Disks window. If gnome-disks is not installed on your system run `sudo apt install gnome-disk-utility` to install it (notice that the package that you install with this command has a different name from the `gnome-disks` command that you will run.)
 
 In the Disks window, find the partition that you want to access from dosemu2 and write down its device name or, if you prefer, its UUID. The device name might be something like `/dev/sda4` and the UUID will be a string of 16 hex digits. For convenience, keep the Disks window open when performing this procedure for the first time.
@@ -119,7 +133,17 @@ Start dosemu2 and enter this command, replacing DEVICENAME (or UUID) with the de
 
 In the Disks window, you should see the Linux path of the newly mounted partition. If the volume label of your Windows disk is WinDrive, you will see something like `/media/YOURUSERNAME/WinDrive`.
 
-You almost certainly do not want to map your entire Windows drive to a drive letter in dosemu2, so choose a folder inside your Windows drive to map to a drive letter in dosemu2; for example, choose a folder named Transfer on your Windows drive (or you can choose a folder that contains a DOS-based application). To do this, in dosemu2, enter a command like this, which maps drive W: in dosemu2 to the the Transfer folder in your WinDrive partition:
+You almost certainly do not want to map your entire Windows drive to a drive letter in dosemu2, so choose a folder inside your Windows drive to map to a drive letter in dosemu2; for example, choose a folder named Transfer on your Windows drive (or you can choose a folder that contains a DOS-based application). 
+
+To do this, in dosemu2, first make a further change in your .dosemurc file. Find the line that begins:
+
+`# $_l_redir_paths = ""`
+
+and edit it to include the Linux path of your Windows disk, something like this:
+
+`# $_l_redir_paths = "/media/YOURUSERNAME/WinDrive"`
+
+Save the file. Now open dosemu2, and enter a command like this, which maps drive W: in dosemu2 to the the Transfer folder in your WinDrive partition:
 
 `lredir W: \\LINUX\FS/media/YOURUSERNAME/WinDrive/Transfer`
 
