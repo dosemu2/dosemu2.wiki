@@ -145,7 +145,7 @@ and edit it to include the Linux path of your Windows disk, something like this:
 
 Save the file. Now open dosemu2, and enter a command like this, which maps drive W: in dosemu2 to the the Transfer folder in your WinDrive partition:
 
-`lredir W: \\LINUX\FS/media/YOURUSERNAME/WinDrive/Transfer`
+`lredir W: /media/YOURUSERNAME/WinDrive/Transfer`
 
 When you are ready to exit dosemu2, enter this command to unmount your Windows drive:
 
