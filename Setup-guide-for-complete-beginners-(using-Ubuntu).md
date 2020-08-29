@@ -159,6 +159,10 @@ Also note that if you want to remove a mapping made via the lredir command, you 
 
 You can automate this entire procedure in a batch file. For example, your batch file might mount a partition, `lredir` a folder in the partition, run a DOS application, then umount the partition.
 
+Alternatively, if your Windows drive is already mounted in Linux, you can start dosemu2 with this command, which will mount the specified drive for the current session only, and will automatically assign to it the next available drive letter:
+
+`dosemu -d /media/YOURUSERNAME/WinDrive`
+
 ### Create default and application-specific desktop shortcuts
 
 You can create a desktop shortcut for dosemu2, or application-specific desktop shortcuts. For example, if you want to create a desktop shortcut that runs dosemu2 in the same way that the icon in the sidebar runs it, enter this command in the Terminal:
