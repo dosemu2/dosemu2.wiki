@@ -1,4 +1,6 @@
-A few posts here have asked for help in setting up dosemu2. Here is a guide for complete beginners, suitable for people who have never used Linux, but recently installed Ubuntu and want to run DOS applications. Any experienced Linux user will NOT need most of these instructions, but complete beginners may find them useful. Many of these procedures are optional; you may not need to install a printer, change screen size, add drive letters, create a config.sys or autoexec.bat, etc., etc.
+A few posts here have asked for help in setting up dosemu2. Dosemu2 works correctly out of the box, and needs no customization. However, this guide may be useful advanced users or for curious and ambitious beginners. 
+
+This page is written so that it is usable by people who have never used Linux, but have recently installed Ubuntu and want to run DOS applications. Any experienced Linux user will NOT need most of these instructions, but beginners may find them useful. Except for the first section ("Initial installation") _all of these procedures are optional_; you may not need to install a printer, change screen size, add drive letters, create a config.sys or autoexec.bat, etc., etc.
 
 This procedure has been tested on Ubuntu 20.04 and (briefly) 18.04. It may not work with other Ubuntu versions, and will absolutely not work with non-Ubuntu-based distros.
 
@@ -38,13 +40,11 @@ See below for assigning a Linux directory (for example, your home folder) to a d
 
 ### Modify dosemu2 configuration
 
-Open the Terminal again. Enter these commands:
+Open the Terminal again. Enter this command:
 
-`cd ~/.dosemu`   
-`cp -i /etc/dosemu/dosemu.conf ~/.dosemu`  
-`mv -i dosemu.conf .dosemurc`
+`cp /etc/dosemu/dosemu.conf ~/.dosemu/.dosemurc`
 
-(Notice the dot in the third line.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. 
+(Notice the dot in the target filename.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. _The dosemu2 developers do not recommend doing this; they recommend instead that you create an empty file and copy into it any lines that you want to change from the default settings in dosemu.conf. However, the author of this page finds it easier to work with the full copy of the file._
 
 Still in the Terminal, enter (and keep in mind the dots in the folder name and filename):
 
@@ -58,7 +58,7 @@ and change it by removing the comment (#) at the start and changing the rest of 
 
 `$_hdimage = "+0 drives/* -18 +1"`
 
-If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating its internal drive letters.) 
+If you created two additional drives in step 8, this will cause those drives to be mounted as drives D: and E:, and will mount the three drives used internally by dosemu2 as drives X:, Y:, and Z:. You may want to experiment with the "-18" number, or you can omit it entirely if you want dosemu2 to set its internal drive letters to the ones that follow the letters created in "drives/*". (The "-nn" number tells dosemu2 how many drive letters to skip before creating the subsequent drive letters.) 
 
 You can also assign a Linux directory as a dosemu2 drive letter. For example, if you wanted to mount your Linux home directory as drive H:, use this syntax (replacing `YOURUSERNAME` with your user name):
 
@@ -88,7 +88,7 @@ You will need to log out and in again to see the new icon.
 
 ### Create an autoexec.bat and config.sys
 
-The default dosemu2 uses the fdpp (FreeDOS Plus Plus). Under fdpp you can create an equivalent of autoexec.bat and config.sys (where you can set (for example) `files=255`.
+The default dosemu2 uses the fdpp (FreeDOS Plus Plus). Under fdpp you can create an equivalent of autoexec.bat and config.sys (where you can set, for example, `files=255`).
 
 To create a user-level autoxec.bat, start dosemu2 and create a file named C:\USERHOOK.BAT and enter commands into it. You can create and add to the file from the dosemu2 prompt by entering commands like this
 
@@ -101,7 +101,7 @@ Notice the two greater-than signs in the second line. When you restart dosemu2, 
 
 You can use the same technique to create a config.sys, by using the filename `C:\USERHOOK.SYS`. 
 
-_Note:_ The autoexec.bat used by default for dosemu2 is `/usr/share/dosemu/dosemu2-cmds-0.2/fdppauto.bat`. You can edit it by opening it with `sudo gedit [filename]` in the terminal but you shouldn't need to. The commands in `C:\USERHOOK.BAT` are run after the default autoexec.bat is finished. Similarly, the config.sys used by default for dosemu2 is `/usr/share/dosemu/dosemu2-cmds-0.2/fdppconf.sys`, and the items in `C:\USERHOOK.SYS` are processed together with the commands in the default config.sys; highest-priority items (in either file) are processed before lower-priority ones.
+_Note:_ The autoexec.bat used by default for dosemu2 is `/usr/share/dosemu/commands/fdppauto.bat`. You can edit it by opening it with `sudo gedit [filename]` in the terminal but you shouldn't need to. The commands in `C:\USERHOOK.BAT` are run after the default autoexec.bat is finished. Similarly, the config.sys used by default for dosemu2 is `/usr/share/dosemu/commands/fdppconf.sys`, and the items in `C:\USERHOOK.SYS` are processed together with the commands in the default config.sys; highest-priority items (in either file) are processed before lower-priority ones.
 
 ### Access non-Linux drives in a dual-boot system.
 
@@ -175,7 +175,7 @@ And the following option creates an emulated CDROM from a directory:
 
 `emdrv -C g: c:\temp`
 
-Further options let you delete an emulated drive assignment, restore a previously-deleted assignment, force an assignment to a letter already assigned, and show the Linux path of the current DOS directory. Run `emudrv -h` for a full list of options. The `emudrv` command alone, without parameters, lists existing drive assignments (including those made by `lredir`) and the Linux path of the current DOS directory. 
+Further options let you delete an emulated drive assignment, restore a previously-deleted assignment, force an assignment to a letter already assigned, and show the Linux path of the current DOS directory. Run `emudrv -h` for a full list of options. 
 
 ### Create default and application-specific desktop shortcuts
 
