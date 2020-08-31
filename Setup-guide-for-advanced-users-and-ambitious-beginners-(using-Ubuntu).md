@@ -1,4 +1,4 @@
-A few posts here have asked for help in setting up dosemu2. Dosemu2 works correctly out of the box, and needs no customization. However, this guide may be useful advanced users or for curious and ambitious beginners. 
+Dosemu2 works correctly out of the box, and needs no customization. However, this guide may be useful advanced users or for curious and ambitious beginners. 
 
 This page is written so that it is usable by people who have never used Linux, but have recently installed Ubuntu and want to run DOS applications. Any experienced Linux user will NOT need most of these instructions, but beginners may find them useful. Except for the first section ("Initial installation") _all of these procedures are optional_; you may not need to install a printer, change screen size, add drive letters, create a config.sys or autoexec.bat, etc., etc.
 
