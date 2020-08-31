@@ -44,7 +44,7 @@ Open the Terminal again. Enter this command:
 
 `cp /etc/dosemu/dosemu.conf ~/.dosemu/.dosemurc`
 
-(Notice the dot in the target filename.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. _The dosemu2 developers do not recommend doing this; they recommend instead that you create an empty file and copy into it any lines that you want to change from the default settings in dosemu.conf. However, the author of this page finds it easier to work with the full copy of the file._
+(Notice the dot in the target filename.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. _The dosemu2 developers do not recommend doing this; they recommend instead that you create an empty file named .dosemurc in your ~/.dosemu folder, and enter into that file any lines that you want to change from the default settings in dosemu.conf. However, the author of this wiki page finds it easier to work with the full copy of the file._
 
 Still in the Terminal, enter (and keep in mind the dots in the folder name and filename):
 
