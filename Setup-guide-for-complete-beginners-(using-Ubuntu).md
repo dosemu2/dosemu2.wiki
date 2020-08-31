@@ -163,19 +163,19 @@ Alternatively, if your Windows drive is already mounted in Linux, you can start 
 
 `dosemu -d /media/YOURUSERNAME/WinDrive`
 
-A second utility program, `emudrv` acts like the DOS `subst` command but with additional features. This command acts like `subst`, so you can access `c:\temp` with the emulated drive letter `g:`
+A second utility program, `emudrv` acts like the DOS `subst` command but with additional features. The following command acts like `subst`, so you can access `c:\temp` with the emulated drive letter `g:`
 
 `emdrv g: c:\temp`
 
-This option makes the emulated drive read-only:
+The following option makes the emulated drive read-only:
 
 `emdrv -R g: c:\temp`
 
-And this option creates an emulated CDROM from a directory:
+And the following option creates an emulated CDROM from a directory:
 
 `emdrv -C g: c:\temp`
 
-Further options let you delete an emulated drive assignment, restore a previously-deleted assignment, force an assignment to a letter already assigned, and show the Linux path of the current DOS directory. The `emudrv` command alone, without parameters, lists existing drive assignments (including those made by `lredir`) and the Linux path of the current DOS directory. Run `emudrv -h` for a full list of options.
+Further options let you delete an emulated drive assignment, restore a previously-deleted assignment, force an assignment to a letter already assigned, and show the Linux path of the current DOS directory. Run `emudrv -h` for a full list of options. The `emudrv` command alone, without parameters, lists existing drive assignments (including those made by `lredir`) and the Linux path of the current DOS directory. 
 
 ### Create default and application-specific desktop shortcuts
 
