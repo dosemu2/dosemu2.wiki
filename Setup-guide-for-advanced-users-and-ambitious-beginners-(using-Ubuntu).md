@@ -44,7 +44,7 @@ Main dosemu2 config file is located at `/etc/dosemu/dosemu.conf`.
 It have all settings commented out (prepended with `#`), which
 means that the default values are used. You don't need to modify
 that file (unless you want to change some setting for all users).
-Just find and option in it that you want to change, and put it into
+Just find an option in it that you want to change, and put it into
 `~/.dosemu/.dosemurc` without a leading `#` and set it to any
 value you need.
 
