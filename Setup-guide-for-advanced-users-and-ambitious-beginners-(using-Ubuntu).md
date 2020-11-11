@@ -40,21 +40,20 @@ See below for assigning a Linux directory (for example, your home folder) to a d
 
 ### Modify dosemu2 configuration
 
-Open the Terminal again. Enter this command:
-
-`cp /etc/dosemu/dosemu.conf ~/.dosemu/.dosemurc`
-
-(Notice the dot in the target filename.) This will make a user-editable copy of the dosemu2 configuration file that will control the user's dosemu2 setup. _The dosemu2 developers do not recommend doing this; they recommend instead that you create an empty file named .dosemurc in your ~/.dosemu folder, and enter into that file any lines that you want to change from the default settings in dosemu.conf. However, the author of this wiki page finds it easier to work with the full copy of the file._
-
-Still in the Terminal, enter (and keep in mind the dots in the folder name and filename):
-
-`gedit ~/.dosemu/.dosemurc`
+Main dosemu2 config file is located at `/etc/dosemu/dosemu.conf`.
+It have all settings commented out (prepended with `#`), which
+means that the default values are used. You don't need to modify
+that file (unless you want to change some setting for all users).
+Just find and option in it that you want to change, and put it into
+`~/.dosemu/.dosemurc` without a leading `#` and set it to any
+value you need.
 
 If you created additional drive letters in the step above, then find the line (around 117) that reads
 
 `# $_hdimage = "+0 +1"`
 
-and change it by removing the comment (#) at the start and changing the rest of the line to read
+in `/etc/dosemu/dosemu.conf`, put it into `~/.dosemu/.dosemurc`,
+remove leading `#` and change the setting value:
 
 `$_hdimage = "+0 drives/* -18 +1"`
 
