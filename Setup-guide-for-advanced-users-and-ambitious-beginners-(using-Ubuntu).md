@@ -41,7 +41,7 @@ See below for assigning a Linux directory (for example, your home folder) to a d
 ### Modify dosemu2 configuration
 
 Main dosemu2 config file is located at `/etc/dosemu/dosemu.conf`.
-It have all settings commented out (prepended with `#`), which
+It has all settings commented out (prepended with `#`), which
 means that the default values are used. You don't need to modify
 that file (unless you want to change some setting for all users).
 Just find an option in it that you want to change, and put it into
@@ -112,13 +112,13 @@ This procedure requires that you add one or more Linux commands to your .dosemur
 
 `gedit ~/.dosemu/.dosemurc`
 
-Find the line that begins
+Insert a line that begins
 
-`# $_unix_exec = ""`
+`$_unix_exec = ""`
 
-and edit it by removing the comment mark and adding these commands ("ls" is there for convenience; "gio" is needed for this procedure):
+and then edit that line by adding these commands ("ls" is there for convenience; "gio" is needed for this procedure):
 
-`# $_unix_exec = "/usr/bin/ls /usr/bin/gio"`
+`$_unix_exec = "/usr/bin/ls /usr/bin/gio"`
 
 Save the file; but you may want to leave it open for further editing.
 
@@ -134,13 +134,13 @@ In the Disks window, you should see the Linux path of the newly mounted partitio
 
 You almost certainly do not want to map your entire Windows drive to a drive letter in dosemu2, so choose a folder inside your Windows drive to map to a drive letter in dosemu2; for example, choose a folder named Transfer on your Windows drive (or you can choose a folder that contains a DOS-based application). 
 
-To do this, in dosemu2, first make a further change in your .dosemurc file. Find the line that begins:
+To do this, in dosemu2, first make a further change in your .dosemurc file. Insert a line that begins:
 
-`# $_l_redir_paths = ""`
+`$_l_redir_paths = ""`
 
 and edit it to include the Linux path of your Windows disk, something like this:
 
-`# $_l_redir_paths = "/media/YOURUSERNAME/WinDrive"`
+`$_l_redir_paths = "/media/YOURUSERNAME/WinDrive"`
 
 Save the file. Now open dosemu2, and enter a command like this, which maps drive W: in dosemu2 to the the Transfer folder in your WinDrive partition:
 
