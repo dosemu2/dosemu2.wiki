@@ -14,7 +14,7 @@ Then run:
 
 If you'd like to install the program without superuser privileges, use `configure --prefix=$HOME/.local` and make sure that $HOME/.local/bin is in your PATH.
 
-## Docker image
+## Docker
 
 An unofficial docker image containing all the prerequisites is available at [andy5995/dosemu2-dev](https://hub.docker.com/r/andy5995/dosemu2-dev).
 
