@@ -13,17 +13,3 @@ Then run:
      make && make install
 
 If you'd like to install the program without superuser privileges, use `configure --prefix=$HOME/.local` and make sure that $HOME/.local/bin is in your PATH.
-
-## Docker
-
-An unofficial docker image containing all the prerequisites is available at [andy5995/dosemu2-dev](https://hub.docker.com/r/andy5995/dosemu2-dev).
-
-    cd /root
-    git pull (to update the repo already existing in the container)
-    ./configure
-    make && make install
-    su - dosemu2
-    dosemu
-
-
-
