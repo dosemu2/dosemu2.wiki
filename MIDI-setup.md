@@ -23,8 +23,9 @@ ls /usr/lib/dosemu/*munt*
 ```
 If it finds `libplugin_munt.so`
 then you are good. Otherwise
-please proceed to the Advanced
-setup section of this page.
+please proceed to the [Advanced
+setup](https://github.com/dosemu2/dosemu2/wiki/MIDI-setup#advanced-midi-setup)
+section.
 As of writing this, our fedora
 builds have munt support enabled,
 and ubuntu builds - not.
