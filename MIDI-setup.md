@@ -119,7 +119,7 @@ this way in `.dosemurc`:
 $_snd_plugin_params = "alsa_virmidi:dev_name=hw:3,0"
 ```
 
-Now you need to run m32d.
+Now you need to run mt32d.
 See [here](https://github.com/munt/munt/tree/master/mt32emu_alsadrv)
 for build instructions if
 you don't have it installed yet.
