@@ -18,7 +18,9 @@ if you want to use MT32. First,
 your dosemu2 must be built with
 munt support. You can check if
 it is:
-`ls /usr/lib/dosemu/*munt*`.
+```
+ls /usr/lib/dosemu/*munt*
+```
 If it finds `libplugin_munt.so`
 then you are good. Otherwise
 please proceed to the Advanced
@@ -33,7 +35,9 @@ Roland ROMs. Use search engine
 to find them. Once downloaded,
 put them to `~/.dosemu/roms`
 (for example) and set
-`$_munt_roms = "roms"`
+```
+$_munt_roms = "roms"
+```
 (absolute paths are allowed too).
 
 Now in DOS prompt you can switch
@@ -66,3 +70,6 @@ then you can set it this way:
 ```
 $_midi_driver = "fluid,alsa_virmidi"
 ```
+fluidsynth would be used for
+GM as usual, but for MT32 we
+set `alsa_virmidi` here.
