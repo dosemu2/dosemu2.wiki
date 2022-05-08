@@ -26,6 +26,7 @@ setup section of this page.
 As of writing this, our fedora
 builds have munt support enabled,
 and ubuntu builds - not.
+
 Now if you are still on that
 section, then you need to download
 Roland ROMs. Use search engine
@@ -37,5 +38,7 @@ put them to `~/.dosemu/roms`
 
 Now in DOS prompt you can switch
 between GM and MT32 modes:
-`emusound -es gm`
-`emusound -es mt32`
+```
+emusound -es gm
+emusound -es mt32
+```
