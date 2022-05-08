@@ -112,3 +112,13 @@ string to either file:
 defaults.rawmidi.card 3
 ```
 (3 comes from the `hw:3,x` above).
+Alternatively you can set it up
+this way in `.dosemurc`:
+```
+$_snd_plugin_params = "alsa_virmidi:dev_name=hw:3,0"
+```
+
+Now you need to run m32d.
+See [here](https://github.com/munt/munt/tree/master/mt32emu_alsadrv)
+for build instructions if
+you don't have it installed yet.
