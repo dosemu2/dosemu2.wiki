@@ -42,3 +42,27 @@ between GM and MT32 modes:
 emusound -es gm
 emusound -es mt32
 ```
+or you can change the default
+mode with `$_midi_synth` option.
+
+
+# advanced MIDI setup
+
+Suppose you got a dosemu2 build
+without munt support, or there
+is some other reason you prefer
+to do an advanced setup.
+
+First thing you should do to
+"switch" to advanced mode, is
+to set the `$_midi_driver` option.
+Read carefully the comments for
+that option in dosemu.conf.
+It needs to list 2 drivers if
+you want both GM and MT32 modes
+to work, and if you only want
+the advanced setup for MT32,
+then you can set it this way:
+```
+$_midi_driver = "fluid,alsa_virmidi"
+```
