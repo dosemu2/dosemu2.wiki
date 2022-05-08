@@ -73,3 +73,42 @@ $_midi_driver = "fluid,alsa_virmidi"
 fluidsynth would be used for
 GM as usual, but for MT32 we
 set `alsa_virmidi` here.
+
+Now we need to set up the
+virtual MIDI device. Please
+do:
+```
+amidi -l
+```
+If you only see this:
+```
+$ amidi -l
+Dir Device    Name
+```
+then you need to load the
+virmidi driver. Do it this way:
+```
+sudo modprobe snd-virmidi
+```
+Now the things should change
+a lot:
+```
+$ amidi -l
+Dir Device    Name
+IO  hw:3,0    Virtual Raw MIDI (16 subdevices)
+IO  hw:3,1    Virtual Raw MIDI (16 subdevices)
+IO  hw:3,2    Virtual Raw MIDI (16 subdevices)
+IO  hw:3,3    Virtual Raw MIDI (16 subdevices)
+```
+Pay attention to a device name,
+which is in a form of `hw:3,x`
+in this example. You can bind
+the default rawmidi device to
+this virtual MIDI device by
+editing `/etc/asound.conf` or
+`~/.asoundrc` and adding this
+string to either file:
+```
+defaults.rawmidi.card 3
+```
+(3 comes from the `hw:3,x` above).
