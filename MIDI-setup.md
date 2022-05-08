@@ -2,7 +2,7 @@
 
 By default you can configure
 your games for Adlib music
-(FM synth) or MPU401-uart for
+(FM synth) or MPU401-UART for
 GM. These options should work
 out of the box, and the only
 knob to note here, is
