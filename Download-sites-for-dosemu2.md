@@ -10,7 +10,7 @@ Or simply follow this procedure:
 `sudo apt install qemu-kvm`  
 ```sudo adduser `id -un` kvm```  
 
-## Fedora 31:
+## Fedora:
 
 https://copr.fedorainfracloud.org/coprs/stsp/dosemu2/
 
