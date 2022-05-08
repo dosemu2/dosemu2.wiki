@@ -122,3 +122,45 @@ Now you need to run m32d.
 See [here](https://github.com/munt/munt/tree/master/mt32emu_alsadrv)
 for build instructions if
 you don't have it installed yet.
+Run it this way:
+```
+mt32d -f ~/.dosemu/roms
+```
+(or use any other ROM path).
+Now inspect the output of
+```
+aconnect -l
+```
+You should see this, among
+many other strings:
+```
+client 128: 'MT-32' [type=user,pid=92517]
+    0 'Standard        '
+    1 'GM Emulation    '
+```
+That means that munt have
+registered port 128. We can
+also see our virtual MIDI
+devices there:
+```
+client 28: 'Virtual Raw MIDI 3-0' [type=kernel,card=3]
+    0 'VirMIDI 3-0     '
+client 29: 'Virtual Raw MIDI 3-1' [type=kernel,card=3]
+    0 'VirMIDI 3-1     '
+client 30: 'Virtual Raw MIDI 3-2' [type=kernel,card=3]
+    0 'VirMIDI 3-2     '
+client 31: 'Virtual Raw MIDI 3-3' [type=kernel,card=3]
+    0 'VirMIDI 3-3 
+```
+Now we can connect our virtual MIDI
+device to munt port:
+```
+aconnect 28:0 128:0
+```
+Now we run dosemu2 and select
+mt32 mode:
+```
+emusound -es mt32
+```
+Now cross the fingers and run
+your mt32-enabled game.
