@@ -7,8 +7,7 @@ Or simply follow this procedure:
 `sudo add-apt-repository ppa:dosemu2/ppa`  
 `sudo apt update`  
 `sudo apt install dosemu2`  
-`sudo apt install qemu-kvm`  
-```sudo adduser `id -un` kvm```  
+ 
 
 ## Fedora:
 
