@@ -1,6 +1,7 @@
 # Welcome to the dosemu2 wiki!
 
-dosemu2 is a virtual machine that allows you to run DOS programs under Linux. dosemu2 aims to be secure, fast and feature-rich emulator, built around the most modern technologies available.
+dosemu2 is an emulator for running DOS programs under linux.
+It can also serve as a VM to boot various DOSes.
 
 ## Installing
 
