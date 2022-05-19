@@ -1,5 +1,5 @@
 <!--- Converted to markdown from the original html document at https://github.com/dosemu2/dosemu2/blob/cf2305534d7bbbed61ce9cca8231305e239ba443/doc/tweaks.html --->
-# Known tweaks needed to run programs under dosemu
+# Known tweaks needed to run programs under dosemu2
 
 This file lists programs that needs specific tweaks in order to run them under dosemu2.
 
