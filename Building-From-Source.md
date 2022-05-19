@@ -4,7 +4,7 @@ First, clone the repo, or download the source from the latest [release](https://
 
 On most Debian-based systems (including Ubuntu), after cloning the dosemu2k repo you can use the script `ci_prereq.sh` (located in the root directory of the repo) to install the build dependencies (On other systems, the build dependencies must be installed manually; please edit this wiki with any necessary instructions).
 
-After the requirements listed in that script are installed, install `fdpp`.
+After the requirements listed in that script are installed, install `fdpp`. Visit [the fdpp repo](https://github.com/dosemu2/fdpp) for installation instructions and downloads.
 
 Then run:
  
