@@ -30,6 +30,7 @@ The pages below describe optional configuration steps that may be required for c
 - [Install third-party DOSes](https://github.com/dosemu2/dosemu2/wiki/installing-various-DOSes)
 - [MIDI setup](https://github.com/dosemu2/dosemu2/wiki/MIDI-setup)
 - [Known tweaks needed to run programs under dosemu2](https://github.com/dosemu2/dosemu2/wiki/Tweaks)
+- [Running Windows under DOSEMU](https://github.com/dosemu2/dosemu2/wiki/Running-Windows-under-DOSEMU)
 
 ## Tutorials and Guides
 
