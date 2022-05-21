@@ -12,7 +12,7 @@ If you want to run Windows in SVGA mode, you can either use the Trident drivers,
 
 The Trident drivers for Windows are in the files tvgaw31a.zip and/or tvgaw31b.zip. Search www.winsite.com to get them. Unpack the archive. In Windows setup, install the Trident "800x600 256 color for 512K boards" driver.
 
-Windows 3.11 comes with SVGA drivers. You can also download them: search www.winsite.com for svga.exe and install the drivers.  Then go to http://www.japheth.de/dwnload1.html and get the SVGAPatch tool. This tool causes the above drivers to work with most of the video cards in a real DOS environment, and makes them DOSEMU-compatible too.
+Windows 3.11 comes with SVGA drivers. You can also (download them)[https://winworldpc.com/product/generic-svga-driver-/generic-svga-driver-windows-31]. Then go to http://www.japheth.de/dwnload1.html and get the SVGAPatch tool. This tool causes the above drivers to work with most of the video cards in a real DOS environment, and makes them DOSEMU-compatible too.
 
 ## VxD support
 
