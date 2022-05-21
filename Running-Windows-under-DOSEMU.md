@@ -1,7 +1,5 @@
 # Running Windows under DOSEMU
 
-*Note: This document was adapted from [README.html](https://github.com/dosemu2/dosemu2/blob/devel/doc/README.html), edited by Alistair MacDonald for DOSEMU v1.4 pl0.0*
-
 DOSEMU can run any 16bit Windows up to 3.1, and has limited support for Windows 3.11. You should be able to install and run these versions of Windows without any extra work. There are still a few caveats however, and if you have some problems, read on.
 
 ## Mouse in Windows under DOSEMU
