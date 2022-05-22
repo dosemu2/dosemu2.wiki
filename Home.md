@@ -12,7 +12,7 @@ dosemu2 can be installed by either building from source or installing binary pac
 
 ## Running
 
-[README.md](https://github.com/dosemu2/dosemu2/blob/devel/README.md) contains a quick start guide for running dosemu2.
+[README.md](https://github.com/dosemu2/dosemu2/blob/devel/README.md) contains a quick start guide for running dosemu2. dosemu2 can be run in [various modes of operation](https://github.com/dosemu2/dosemu2/wiki/DOSEMU-modes-of-operation) in addition to the default X11 mode, including terminal, dumb, SDL and console graphics modes.
 
 Additional information, including a list of command-line options, can be found by running any of the following commands after installation:
 
@@ -24,7 +24,8 @@ Additional information, including a list of command-line options, can be found b
 
 ## Configuration
 
-[README.md](https://github.com/dosemu2/dosemu2/blob/devel/README.md) contains instructions for configuring dosemu2.
+[README.md](https://github.com/dosemu2/dosemu2/blob/devel/README.md) contains instructions for configuring dosemu2. For a detailed reference of the different configuration options, see [Runtime Configuration Options](https://github.com/dosemu2/dosemu2/wiki/Runtime-Configuration-Options).
+
 The pages below describe optional configuration steps that may be required for certain use cases.
 
 - [Install third-party DOSes](https://github.com/dosemu2/dosemu2/wiki/installing-various-DOSes)
