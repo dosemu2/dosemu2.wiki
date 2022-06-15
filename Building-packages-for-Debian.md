@@ -38,5 +38,5 @@ wget https://dosemu2.github.io/comcom32/comcom32.zip
 unzip comcom32.zip
 sudo mkdir -p /usr/share/comcom32
 sudo cp -p comcom32.exe /usr/share/comcom32/.
-sudo cp -p comcom32.exe /usr/share/comcom32/command.com
+sudo ln -s comcom32.exe /usr/share/comcom32/command.com
 ```
