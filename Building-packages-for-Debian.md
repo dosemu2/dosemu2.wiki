@@ -31,7 +31,7 @@ cd ..
 # you should install them now, as we require the development package to build Dosemu2
 sudo dpkg -i dosemu*.deb
 ```
-Finally we have to install comcom32 manually as Debian currently has no access to the Djgpp toolchain, to allow us to build the package properly
+Finally we have to install comcom32 manually as Debian currently has no access to the Djgpp toolchain to allow us to build the package properly.
 ```
 # Get the latest build from the master site
 wget https://dosemu2.github.io/comcom32/comcom32.zip
