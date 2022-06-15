@@ -28,7 +28,7 @@ sudo apt install git bash autoconf autotools-dev automake make coreutils linuxdo
 make deb
 # after it finishes the debs are in the directory above
 cd ..
-# you should install them now, as we require the development package to build Dosemu2
+# you can install them now.
 sudo dpkg -i dosemu*.deb
 ```
 Finally we have to install comcom32 manually as Debian currently has no access to the Djgpp toolchain to allow us to build the package properly.
