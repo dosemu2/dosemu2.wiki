@@ -15,6 +15,7 @@ cd fdpp
 # Figure out and install the build tools we need to build the package
 mk-build-deps
 sudo dpkg -i fdpp-build-deps*.deb
+sudo apt install -f
 
 # then initiate the build
 make deb
@@ -34,6 +35,7 @@ cd dosemu2
 # Figure out and install the build tools we need to build the package
 mk-build-deps
 sudo dpkg -i dosemu2-build-deps*.deb
+sudo apt install -f
 
 # then initiate the build
 make deb
