@@ -31,9 +31,7 @@ git clone https://github.com/dosemu2/dosemu2.git
 cd dosemu2
 
 # Figure out and install the build tools we need to build the package
-mk-build-deps
-sudo dpkg -i dosemu2-build-deps*.deb
-sudo apt install -f
+mk-build-deps --install --root-cmd sudo --remove
 
 # then initiate the build
 make deb
