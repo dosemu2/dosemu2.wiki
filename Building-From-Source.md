@@ -12,7 +12,7 @@ After the requirements are installed, install `fdpp` and `fdpp-dev`. Visit [the 
 Then run:
 ```
 ./autogen.sh
-./configure (provide any desired arguments, such as `--prefix`
+./default-configure (provide any desired arguments, such as `--prefix`
 make
 sudo make install
 ```
