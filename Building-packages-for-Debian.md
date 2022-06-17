@@ -22,7 +22,7 @@ make deb
 cd ..
 
 # you should install them now, as we require the development package to build Dosemu2
-sudo dpkg -i fdpp*.deb
+sudo apt install ./fdpp*.deb
 ```
 
 Now let's build the Dosemu2 packages
@@ -40,7 +40,7 @@ make deb
 cd ..
 
 # you can install them now.
-sudo dpkg -i dosemu*.deb
+sudo apt install ./dosemu*.deb
 ```
 Finally we have to install comcom32 manually as Debian currently has no access to the Djgpp toolchain to allow us to build the package properly.
 ```
