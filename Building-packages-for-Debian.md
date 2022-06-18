@@ -25,7 +25,7 @@ cd ..
 sudo apt install ./fdpp*.deb
 ```
 
-We have to install comcom32.
+Install comcom32
 ```
 git clone https://github.com/dosemu2/comcom32.git
 cd comcom32
