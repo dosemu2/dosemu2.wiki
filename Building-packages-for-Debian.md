@@ -45,7 +45,7 @@ sudo apt install ./dosemu*.deb
 Finally we have to install comcom32 manually as Debian currently has no access to the Djgpp toolchain to allow us to build the package properly.
 ```
 # Get the latest build from the master site
-wget https://dosemu2.github.io/comcom32/comcom32.zip
+wget https://dosemu2.github.io/comcom32/files/comcom32.zip
 unzip comcom32.zip
 sudo mkdir -p /usr/share/comcom32
 sudo cp -p comcom32.exe /usr/share/comcom32/.
