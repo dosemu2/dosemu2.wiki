@@ -25,6 +25,19 @@ cd ..
 sudo apt install ./fdpp*.deb
 ```
 
+We have to install comcom32.
+```
+git clone https://github.com/dosemu2/comcom32.git
+cd comcom32
+
+# Get the latest build from the master site
+wget https://dosemu2.github.io/comcom32/files/comcom32.zip
+unzip comcom32.zip
+
+# Install it
+sudo make checkinstall
+```
+
 Now let's build the Dosemu2 packages
 ```
 git clone https://github.com/dosemu2/dosemu2.git
@@ -41,13 +54,4 @@ cd ..
 
 # you can install them now.
 sudo apt install ./dosemu*.deb
-```
-Finally we have to install comcom32 manually as Debian currently has no access to the Djgpp toolchain to allow us to build the package properly.
-```
-# Get the latest build from the master site
-wget https://dosemu2.github.io/comcom32/files/comcom32.zip
-unzip comcom32.zip
-sudo mkdir -p /usr/share/comcom32
-sudo cp -p comcom32.exe /usr/share/comcom32/.
-sudo ln -s comcom32.exe /usr/share/comcom32/command.com
 ```
