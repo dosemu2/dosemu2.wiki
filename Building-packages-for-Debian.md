@@ -36,6 +36,9 @@ unzip comcom32.zip
 
 # Install it
 sudo make checkinstall
+
+# Leave this directory for further steps
+cd ..
 ```
 
 Now let's build the Dosemu2 packages
