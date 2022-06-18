@@ -4,7 +4,7 @@ Debian currently has awkward access to Ubuntu PPAs. There are guides on the inte
 
 Firstly setup some generic build tools
 ```
-sudo apt install devscripts equivs git wget unzip
+sudo apt install devscripts equivs git wget unzip checkinstall
 ```
 
 Build FDPP packages
