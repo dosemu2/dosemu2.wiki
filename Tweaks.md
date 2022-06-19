@@ -378,3 +378,17 @@ Solution: set
 $_dos_up = (off)
 ```
 
+
+
+* * *
+
+## 16\. Seven Cities of Gold
+
+### 16.1. Game hangs on start-up
+
+Apply the following patch to 7cities.exe:
+
+```
+000049DE: 72 90
+000049DF: D8 90
+```
