@@ -392,3 +392,16 @@ Apply the following patch to 7cities.exe:
 000049DE: 72 90
 000049DF: D8 90
 ```
+
+
+* * *
+
+## 17\. Baby Jo "Going Home"
+
+### 17.1. Game crashes on intro screen or hangs.
+
+Solution: set
+
+```
+$_timer_tweaks = (on) 
+```
