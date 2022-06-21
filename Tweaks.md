@@ -86,6 +86,10 @@ This file lists programs that needs specific tweaks in order to run them under d
 17. [Baby Jo "Going Home"](#17-baby-jo-going-home)
     
     17.1. [Game crashes on intro screen or hangs.](#171-game-crashes-on-intro-screen-or-hangs)
+
+18. [Alcatraz](#18-alcatraz)
+
+    18.1. [Game is unstable and slow.](#181-game-is-unstable-and-slow)
     
 
 * * *
@@ -407,6 +411,19 @@ Apply the following patch to 7cities.exe:
 ## 17\. Baby Jo "Going Home"
 
 ### 17.1. Game crashes on intro screen or hangs.
+
+Solution: set
+
+```
+$_timer_tweaks = (on) 
+```
+
+
+* * *
+
+## 18\. Alcatraz
+
+### 18.1. Game is unstable and slow.
 
 Solution: set
 
