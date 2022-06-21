@@ -79,6 +79,14 @@ This file lists programs that needs specific tweaks in order to run them under d
     
     15.1. [Hangs on start.](#151-hangs-on-start)
     
+16. [Seven Cities of Gold](#16-seven-cities-of-gold)
+    
+    16.1. [Game hangs on start-up](#161-game-hangs-on-start-up)
+    
+17. [Baby Jo "Going Home"](#17-baby-jo-going-home)
+    
+    17.1. [Game crashes on intro screen or hangs.](#171-game-crashes-on-intro-screen-or-hangs)
+    
 
 * * *
 
