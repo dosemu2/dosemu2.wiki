@@ -4,92 +4,52 @@
 This file lists programs that needs specific tweaks in order to run them under dosemu2.
 
 * * *
+<!--- TOC can be automatically generated using https://github.com/ekalinin/github-markdown-toc --->
 
 **Table of Contents**
 
-1.  [Millenium](#1-millenium)
-    
-    1.1. [Millenium game fails to detect Sound Blaster, unless the SB IRQ is 5](#11-millenium-game-fails-to-detect-sound-blaster-unless-the-sb-irq-is-5)
-    
-    1.2. [Millenium game crashes when entering space combat](#12-millenium-game-crashes-when-entering-space-combat)
-    
-2.  [Need For Speed Special Edition](#2-need-for-speed-special-edition)
-    
-    2.1. [Wrong colors in video clips.](#21-wrong-colors-in-video-clips)
-
-    2.2. [Hangs or glitches in video clips.](#22-hangs-or-glitches-in-video-clips)
-
-    2.3. [Installer crashes or unstable.](#23-installer-crashes-or-unstable)
-    
-3.  [Gobliiins](#3-gobliiins)
-    
-    3.1. [Goblins halts at startup with "Divide Error" message](#31-goblins-halts-at-startup-with-"divide-error"-message)
-    
-4.  [Prehistorik 2](#4-prehistorik-2)
-    
-    4.1. [Game freezes or crashes shortly after start.](#41-game-freezes-or-crashes-shortly-after-start)
-    
-    4.2. [Sound is crackling.](#42-sound-is-crackling)
-
-5.  [Carmageddon](#5-carmageddon)
-    
-    5.1. [Timer is too fast during race](#51-timer-is-too-fast-during-race)
-    
-6.  [Simon 2](#6-simon-2)
-    
-    6.1. [Game freezes at start.](#61-game-freezes-at-start)
-    
-7.  [Prince of Persia 2](#7-prince-of-persia-2)
-    
-    7.1. [Game slows down unbearably after some playing.](#71-game-slows-down-unbearably-after-some-playing)
-    
-8.  [Cosmo game by Apogee Software](#8-cosmo-game-by-apogee-software)
-    
-    8.1. [Cosmo's Cosmic Adventure doesn't start](#81-cosmos-cosmic-adventure-doesnt-start)
-    
-9.  [Pinball Fantasies](#9-pinball-fantasies)
-    
-    9.1. [Long start-up delay (like half a minute)](#91-long-start-up-delay-like-half-a-minute)
-    
-    9.2. [Black screen and hang after choosing the table.](#92-black-screen-and-hang-after-choosing-the-table)
-    
-    9.3. [Game doesn't see the Fx keys that should start the game.](#93-game-doesnt-see-the-fx-keys-that-should-start-the-game)
-    
-10. [WordPerfect 6.2](#10-wordperfect-62)
-    
-    10.1. [Hang trying to play the MIDI file embedded in document.](#101-hang-trying-to-play-the-midi-file-embedded-in-document)
-    
-11. [LEXICON 1.2 (mod 8.98)](#11-lexicon-12-mod-898)
-    
-    11.1. [dosemu crashes after a few minutes of work.](#111-dosemu-crashes-after-a-few-minutes-of-work)
-    
-12. [Test Drive 2](#12-test-drive-2)
-    
-    12.1. [Game doesn't start, just returns to command prompt.](#121-game-doesnt-start-just-returns-to-command-prompt)
-    
-13. [Tetris Classic, Super Tetris](#13-tetris-classic-super-tetris)
-    
-    13.1. [Game is too slow.](#131-game-is-too-slow)
-    
-14. [Street Fighter 2](#14-street-fighter-2)
-    
-    14.1. [Game crashes on intro screen.](#141-game-crashes-on-intro-screen)
-    
-15. [Game Wizard (GW)](#15-game-wizard-gw)
-    
-    15.1. [Hangs on start.](#151-hangs-on-start)
-    
-16. [Seven Cities of Gold](#16-seven-cities-of-gold)
-    
-    16.1. [Game hangs on start-up](#161-game-hangs-on-start-up)
-    
-17. [Baby Jo "Going Home"](#17-baby-jo-going-home)
-    
-    17.1. [Game crashes on intro screen or hangs.](#171-game-crashes-on-intro-screen-or-hangs)
-
-18. [Alcatraz](#18-alcatraz)
-
-    18.1. [Game is unstable and slow.](#181-game-is-unstable-and-slow)
+   * [1. Millenium](#1-millenium)
+      * [1.1. Millenium game fails to detect Sound Blaster, unless the SB IRQ is 5](#11-millenium-game-fails-to-detect-sound-blaster-unless-the-sb-irq-is-5)
+      * [1.2. Millenium game crashes when entering space combat](#12-millenium-game-crashes-when-entering-space-combat)
+   * [2. Need For Speed Special Edition](#2-need-for-speed-special-edition)
+      * [2.1. Wrong colors in video clips.](#21-wrong-colors-in-video-clips)
+      * [2.2. Hangs or glitches in video clips.](#22-hangs-or-glitches-in-video-clips)
+      * [2.3. Installer crashes or unstable.](#23-installer-crashes-or-unstable)
+   * [3. Gobliiins](#3-gobliiins)
+      * [3.1. Goblins halts at startup with "Divide Error" message](#31-goblins-halts-at-startup-with-divide-error-message)
+   * [4. Prehistorik 2](#4-prehistorik-2)
+      * [4.1. Game freezes or crashes shortly after start.](#41-game-freezes-or-crashes-shortly-after-start)
+      * [4.2. Sound is crackling.](#42-sound-is-crackling)
+   * [5. Carmageddon](#5-carmageddon)
+      * [5.1. Timer is too fast during race](#51-timer-is-too-fast-during-race)
+   * [6. Simon 2](#6-simon-2)
+      * [6.1. Game freezes at start.](#61-game-freezes-at-start)
+   * [7. Prince of Persia 2](#7-prince-of-persia-2)
+      * [7.1. Game slows down unbearably after some playing.](#71-game-slows-down-unbearably-after-some-playing)
+   * [8. Cosmo game by Apogee Software](#8-cosmo-game-by-apogee-software)
+      * [8.1. Cosmo's Cosmic Adventure doesn't start](#81-cosmos-cosmic-adventure-doesnt-start)
+   * [9. Pinball Fantasies](#9-pinball-fantasies)
+      * [9.1. Long start-up delay (like half a minute)](#91-long-start-up-delay-like-half-a-minute)
+      * [9.2. Black screen and hang after choosing the table.](#92-black-screen-and-hang-after-choosing-the-table)
+      * [9.3. Game doesn't see the Fx keys that should start the game.](#93-game-doesnt-see-the-fx-keys-that-should-start-the-game)
+   * [10. WordPerfect 6.2](#10-wordperfect-62)
+      * [10.1. Hang trying to play the MIDI file embedded in document.](#101-hang-trying-to-play-the-midi-file-embedded-in-document)
+   * [11. LEXICON 1.2 (mod 8.98)](#11-lexicon-12-mod-898)
+      * [11.1. dosemu crashes after a few minutes of work.](#111-dosemu-crashes-after-a-few-minutes-of-work)
+   * [12. Test Drive 2](#12-test-drive-2)
+      * [12.1. Game doesn't start, just returns to command prompt.](#121-game-doesnt-start-just-returns-to-command-prompt)
+   * [13. Tetris Classic, Super Tetris](#13-tetris-classic-super-tetris)
+      * [13.1. Game is too slow.](#131-game-is-too-slow)
+   * [14. Street Fighter 2](#14-street-fighter-2)
+      * [14.1. Game crashes on intro screen.](#141-game-crashes-on-intro-screen)
+   * [15. Game Wizard (GW)](#15-game-wizard-gw)
+      * [15.1. Hangs on start.](#151-hangs-on-start)
+   * [16. Seven Cities of Gold](#16-seven-cities-of-gold)
+      * [16.1. Game hangs on start-up](#161-game-hangs-on-start-up)
+   * [17. Baby Jo "Going Home"](#17-baby-jo-going-home)
+      * [17.1. Game crashes on intro screen or hangs.](#171-game-crashes-on-intro-screen-or-hangs)
+   * [18. Alcatraz](#18-alcatraz)
+      * [18.1. Game is unstable and slow.](#181-game-is-unstable-and-slow)
     
 
 * * *
