@@ -50,6 +50,8 @@ This file lists programs that needs specific tweaks in order to run them under d
       * [17.1. Game crashes on intro screen or hangs.](#171-game-crashes-on-intro-screen-or-hangs)
    * [18. Alcatraz](#18-alcatraz)
       * [18.1. Game is unstable and slow.](#181-game-is-unstable-and-slow)
+   * [19. Blake Stone](#19-blake-stone)
+      * [19.1. Game does not start.](#191-game-does-not-start)
     
 
 * * *
@@ -390,3 +392,27 @@ Solution: set
 ```
 $_timer_tweaks = (on) 
 ```
+
+
+* * *
+
+## 19\. Blake Stone
+
+### 19.1. Game does not start.
+
+Solution: Run the game with the version argument:
+```
+bstone version
+```
+Version 1.00 is known not to work in DOSEMU. Version 2.00 and higher work.
+Patches can be found here: https://legacy.3drealms.com/blake/index.html
+
+The patch to 2.00 and 2.10 check for the presence of `bstone.exe`, but does not patch this file.
+```
+touch bstone.exe
+```
+and
+```
+rm bstone.exe
+```
+afterwards will allow the patchers to work. The patcher for 3.00 is win32 based and doesn't work in DOSEMU.
