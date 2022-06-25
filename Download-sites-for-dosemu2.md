@@ -1,6 +1,6 @@
 The following links provide repositories for installing dosemu2 binary packages on various Linux distributions.
 
-## Ubuntu and other debian-based distros:
+## Ubuntu and derivatives:
 
 https://code.launchpad.net/~dosemu2/+archive/ubuntu/ppa
 
