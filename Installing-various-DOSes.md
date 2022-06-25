@@ -1,4 +1,4 @@
-# installing other DOSes
+# Installing other DOSes
 
 dosemu2 is supposed to work "out of the box".
 You are not supposed to install any DOS by
