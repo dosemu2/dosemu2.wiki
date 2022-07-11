@@ -52,6 +52,8 @@ This file lists programs that needs specific tweaks in order to run them under d
       * [18.1. Game is unstable and slow.](#181-game-is-unstable-and-slow)
    * [19. Blake Stone](#19-blake-stone)
       * [19.1. Game does not start.](#191-game-does-not-start)
+   * [20. Police Quest IV and Quest for Glory IV](#20-police-quest-iv-and-quest-for-glory-iv)
+      * [20.1. Game hangs when trying to quit.](#201-game-hangs-when-trying-to-quit)
     
 
 * * *
@@ -416,3 +418,18 @@ and
 rm bstone.exe
 ```
 afterwards will allow the patchers to work. The patcher for 3.00 is win32 based and doesn't work in DOSEMU.
+
+
+
+* * *
+
+## 20\. Police Quest IV and Quest for Glory IV
+
+### 20.1. Game hangs when trying to quit.
+
+Apply the following patch to sbpro.drv:
+
+```
+00000B3F: E2  90
+00000B40: FD  90
+```
