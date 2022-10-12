@@ -1,4 +1,4 @@
-# DOSEMU modes of operation
+# Modes of operation
 
 There exist various ways of starting DOSEMU, depending on the environment and certain command line options. By default, in X, it will start using a special 'DOS in a Box' which provides a usual PC setup, using a 80x25 text mode. It also supports graphics. The box can be rescaled by dragging the window borders using the mouse.
 
