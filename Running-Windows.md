@@ -1,8 +1,8 @@
-# Running Windows under DOSEMU
+# Running Windows
 
 DOSEMU can run any 16bit Windows up to 3.1, and has limited support for Windows 3.11. You should be able to install and run these versions of Windows without any extra work. There are still a few caveats however, and if you have some problems, read on.
 
-## Mouse in Windows under DOSEMU
+## Mouse in Windows
 
 In Windows, the mouse cursor is not always in sync with the native X mouse cursor. This problem can be easily avoided by enabling mouse grab. There also exist an [alternative mouse driver](https://depot.javispedro.com/vbox/vbados/vbados.zip) specially written to work in ungrabbed mode under many emulators or on a real machine.
 
