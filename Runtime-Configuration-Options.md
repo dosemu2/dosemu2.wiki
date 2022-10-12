@@ -29,7 +29,7 @@
 
     2.12. [Joystick](#212-joystick)
 
-    2.13. [Networking under DOSEMU](#213-networking-under-dosemu)
+    2.13. [Networking](#213-networking-under-dosemu)
 
     2.14. [Settings for enabling direct hardware access](#214-settings-for-enabling-direct-hardware-access)
 
@@ -671,7 +671,7 @@ $_joy_latency = (1)       # delay between nonblocking linux joystick reads
 
 * * *
 
-### 2.13. Networking under DOSEMU
+### 2.13. Networking
 
 Turn the following option 'on' if you require IPX/SPX emulation, there is no need to load IPX.COM within the DOS session. ( the option does not emulate LSL.COM, IPXODI.COM, etc. ) And NOTE: You must have IPX protocol configured into the kernel.
 
