@@ -54,7 +54,8 @@ This file lists programs that needs specific tweaks in order to run them under d
       * [19.1. Game does not start.](#191-game-does-not-start)
    * [20. Police Quest IV and Quest for Glory IV](#20-police-quest-iv-and-quest-for-glory-iv)
       * [20.1. Game hangs when trying to quit.](#201-game-hangs-when-trying-to-quit)
-    
+   * [21. Ski or Die](#21-ski-or-die)
+      * [21.1. Game-play is too fast.](#211-game-play-is-too-fast)
 
 * * *
 
@@ -433,3 +434,14 @@ Apply the following patch to sbpro.drv:
 00000B3F: E2  90
 00000B40: FD  90
 ```
+
+* * *
+
+## 21\. Ski or Die
+
+### 21.1. Game-play is too fast.
+
+Solution: use [[patched skiega|https://github.com/dosemu2/dosemu2/files/8884731/skiega.gz]].
+Since the initial file is packed, we provide
+the patched file itself rather than the code
+diff.
