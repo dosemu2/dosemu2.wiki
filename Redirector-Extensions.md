@@ -15,8 +15,8 @@
       CF set if data invalid
         AX = DOS errno
     
-    Note: This function is called by the FDPP kernel (and an as yet unreleased version of FreeDOS) as part of its
-          int21/7303 get extended free space on drive
+    Note: This function is called by the FDPP kernel (and an as yet unreleased version of FreeDOS)
+          as part of its int21/7303 get extended free space on drive function
 
 
 
