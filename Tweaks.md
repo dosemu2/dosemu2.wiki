@@ -56,6 +56,8 @@ This file lists programs that needs specific tweaks in order to run them under d
       * [20.1. Game hangs when trying to quit.](#201-game-hangs-when-trying-to-quit)
    * [21. Ski or Die](#21-ski-or-die)
       * [21.1. Game-play is too fast.](#211-game-play-is-too-fast)
+   * [22. Unnecessary Roughness](#22-unnecessary-roughness)
+      * [22.2. Game does not start.](#221-game-does-not-start)
 
 * * *
 
@@ -445,3 +447,21 @@ Solution: use [[patched skiega|https://github.com/dosemu2/dosemu2/files/8884731/
 Since the initial file is packed, we provide
 the patched file itself rather than the code
 diff.
+
+
+* * *
+
+## 22\. Unnecessary Roughness
+
+### 22.1. Game does not start.
+
+Apply the following patch to ur.exe:
+
+```
+0002AC4E: A5 90
+0002AC4F: A5 90
+```
+
+Or switch to a newer CPU that supports UMIP.
+
+Note that more would be needed to make the game actually playable.
