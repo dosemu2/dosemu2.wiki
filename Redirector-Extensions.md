@@ -1,6 +1,6 @@
 ### Get Large Disk Space (int2f/11a3)
 -------------------------------------
-
+```
     AX = 11A3h
       ES:DI -> current directory structure for desired drive
     
@@ -14,9 +14,8 @@
     
       CF set if data invalid
         AX = DOS errno
-    
-    Note: This function is called by the FDPP kernel (and an as yet unreleased version of FreeDOS)
-          as part of its int21/7303 get extended free space on drive function
+```   
+This function is called by the FDPP kernel (and an as yet unreleased version of FreeDOS) as part of its int21/7303 get extended free space on drive function
 
 
 
