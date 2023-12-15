@@ -1,4 +1,4 @@
-### Get Large Disk Space (int2f/11a3)
+## Get Large Disk Space (int2f/11a3)
 ```
 AX = 11A3h
   ES:DI -> current directory structure for desired drive
@@ -17,12 +17,12 @@ Return:
 
 This function is called by FDPP (and an as yet unreleased version of FreeDOS) as part of the int21/7303 get extended free space on drive function.
 
-### Get Large File Info (int2f/11a6)
+## Get Large File Info (int2f/11a6)
 ```
 TBD
 ```
 
-### Long Seek (int2f/11c2)
+## Long Seek (int2f/11c2)
 ```
 AX = 11C2h (formerly on AX = 1142h)
   CF should be set
