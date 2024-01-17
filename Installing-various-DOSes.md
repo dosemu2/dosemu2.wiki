@@ -9,7 +9,7 @@ in two extra packages that we provide:
 install-freedos and install-otherdos.
 
 ### install-freedos package
-After installing install-freedos package,
+After installing [install-freedos](https://github.com/dosemu2/install-freedos) package,
 dosemu2 will tell you what to do next, on
 start-up. Namely, you'll see that message:
 
@@ -20,7 +20,7 @@ get most of the freedos tools installed
 into c:\bin and c:\net.
 
 ### install-otherdos package
-After installing install-otherdos package,
+After installing [install-otherdos](https://github.com/dosemu2/install-otherdos) package,
 you will need to execute the
 
 `dosemu-install3rdpartydos`
