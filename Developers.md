@@ -39,3 +39,19 @@ Then use it as
 $5 = (uint8_t *) 0x7fffc46c55a0 "C:\\"
 ~~~
 
+* To have some knowledge of structures
+~~~
+macro define asstruct(t, v) (struct t *) &lowmem_base[(v.ptr.seg<<4)+v.ptr.off]
+~~~
+Then use
+~~~
+(gdb) p asstruct(cds, cdsp)
+$8 = (cds *) 0x7fffc46c55a0
+
+(gdb) p *asstruct(cds, cdsp)
+$11 = {cdsCurrentPath = "C:\\", '\000' <repeats 63 times>, cdsFlags = 49280, cdsDpb = {ptr = {off = 7074, seg = 64150}},
+ _cdsUnion = {_cdsRedirRec = {ptr = {off = 0, seg = 65535}}, _cdsRedir = {_cdsStrtClst = 0, _cdsParam = 65535}},
+ cdsStoreUData = 65535, cdsBackslashOffset = 2, cdsNetFlag1 = 0 '\000', cdsIfs = {ptr = {off = 0, seg = 0}}, cdsNetFlags2 = 0}
+~~~
+
+
