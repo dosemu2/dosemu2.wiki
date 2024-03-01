@@ -2,7 +2,7 @@
 
 ### Running Dosemu under gdb
 
-* Add the following to your `~/.gdbinit' file to avoid unnecessary stopping.
+* Add the following to your `~/.gdbinit` file to avoid unnecessary stopping.
 ~~~
 handle SIG34 nostop noprint
 ~~~
