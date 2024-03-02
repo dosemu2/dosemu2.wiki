@@ -29,6 +29,8 @@ Breakpoint 2 (DosGetVolumeInfo) pending.
 
 ### FDPP tips and tricks
 
+* If using meson to build, then omit the `--buildtype=release` argument to `configure.meson` to enable debugging symbols
+
 * To dereference FAR pointers in FDPP, you can add this macro to `~/.gdbinit`
 ~~~
 macro define fp2unix(p) &lowmem_base[(p.ptr.seg<<4)+p.ptr.off]
