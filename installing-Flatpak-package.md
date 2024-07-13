@@ -29,7 +29,7 @@ This command installs the `io.github.dosemu2.dosemu2`
 app from `dosemu2` repo... By chance, that app is
 dosemu2.
 
-Bow you can run it:
+Now you can run it:
 
 `flatpak run --user io.github.dosemu2.dosemu2`
 
