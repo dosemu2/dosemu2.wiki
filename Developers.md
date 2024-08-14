@@ -56,4 +56,20 @@ $11 = {cdsCurrentPath = "C:\\", '\000' <repeats 63 times>, cdsFlags = 49280, cds
  cdsStoreUData = 65535, cdsBackslashOffset = 2, cdsNetFlag1 = 0 '\000', cdsIfs = {ptr = {off = 0, seg = 0}}, cdsNetFlags2 = 0}
 ~~~
 
+### Debug symbols
+
+##### Ubuntu PPA has additional packages that contain the matching symbols. To enable follow these steps
+  - sudo nano /etc/apt/sources.list.d/dosemu2-ubuntu-ppa-noble.sources
+  - Edit the `Components` line to add `main/debug` like the following. 
+~~~
+Types: deb
+URIs: https://ppa.launchpadcontent.net/dosemu2/ppa/ubuntu/
+Suites: noble
+Components: main main/debug
+Signed-By: -----BEGIN PGP PUBLIC KEY BLOCK-----
+~~~
+  - Save and exit
+  - sudo apt update
+  - sudo apt install dosemu2-dbgsym fdpp-dbgsym
+
 
