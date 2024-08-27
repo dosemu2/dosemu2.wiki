@@ -32,6 +32,13 @@ Once you trust your DOS application, just press Ctrl-Alt-c to
 allow it to directly access the host's clipboard buffer. No
 extra actions are required in this mode.
 
+### Mode selection
+You can set `$_SDL_clip_native = (on)` to enable native
+clipboard access for SDL back-end permanently.
+
+Use `c` flag with `-t` (eg `-t:c`) to enable native
+clipboard access for terminal mode.
+
 ## Clipboard tools
 [wclip](https://www.horstmuc.de/int/wclip22.zip)
 is a tool for manipulating the DOS clipboard content.
