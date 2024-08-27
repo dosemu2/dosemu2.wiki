@@ -34,12 +34,9 @@ Now if you are still on that
 section, then you need to download
 Roland ROMs. Use search engine
 to find them. Once downloaded,
-put them to `~/.dosemu/roms`
-(for example) and set
-```
-$_munt_roms = "roms"
-```
-(absolute paths are allowed too).
+put them to `~/.munt_roms`. If you
+put them elsewhere, you need to adjust
+`$_munt_roms` setting.
 
 Now in DOS prompt you can switch
 between GM and MT32 modes:
