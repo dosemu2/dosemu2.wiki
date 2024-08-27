@@ -40,7 +40,11 @@ Use `c` flag with `-t` (eg `-t:c`) to enable native
 clipboard access for terminal mode.
 
 ## Clipboard tools
+[toclip](https://pushbx.org/ecm/download/toclip.zip)
+is an open-source (GPL) tool for clipboard access.
+
 [wclip](https://www.horstmuc.de/int/wclip22.zip)
-is a tool for manipulating the DOS clipboard content.
-It comes with a manual, so please refer to it for
+is another tool for manipulating the DOS clipboard content.
+
+Both tools come with a manual, so please refer to it for
 the usage examples.
