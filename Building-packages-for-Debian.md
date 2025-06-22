@@ -1,4 +1,4 @@
-# Building packages for Debian 11
+# Debian 11
 
 Debian currently has awkward access to Ubuntu PPAs. There are guides on the internet that seem to show it working, but it seems more than a little difficult. In any case it is better to produce proper Debian packages than to try to shoehorn in non-native ones from Ubuntu. Both FDPP and Dosemu2 have proper debian packaging shipped in their respective repositories.
 
