@@ -63,8 +63,8 @@ sudo apt install ./dosemu*.deb
 > [!IMPORTANT]
 > If your system doesn't have at least meson 1.7.0, then the FDPP build will fail so get the updated package from Debian backports.
 > ```
-> wget https://ftp.debian.org/debian/pool/main/m/meson/meson_1.7.0-1_all.deb
-> apt install -y -f $(pwd)/meson_1.7.0-1_all.deb
+> wget http://deb.debian.org/debian/pool/main/m/meson/meson_1.7.0-1~bpo12+1_all.deb
+> apt install -y ./meson_1.7.0-1~bpo12+1_all.deb
 > ```
 
 Build and install thunk-gen
