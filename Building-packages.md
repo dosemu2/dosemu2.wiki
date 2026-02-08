@@ -208,7 +208,7 @@ sudo apt install -y -f ./nasm-segelf*.deb
 Build and install fdpp
 ```
 git clone https://github.com/dosemu2/fdpp.git
-cd fdpp.git
+cd fdpp
 mk-build-deps --install --root-cmd sudo --tool "apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends -y"
 ./build_deb.sh
 cd ..
