@@ -22,6 +22,11 @@ Perform these steps:
 
 ## openSUSE
 
-https://download.opensuse.org/repositories/home:/stsp2/openSUSE_Tumbleweed/
+https://build.opensuse.org/project/show/home:mnhauke:dosemu2
 
-<!--- TODO: add openSUSE installation instructions --->
+Perform these steps:
+
+`sudo zypper addrepo obs://home:mnhauke:dosemu2 dosemu2`  
+`sudo zypper refresh`  
+`sudo zypper install dosemu2`
+
