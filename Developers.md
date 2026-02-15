@@ -1,6 +1,6 @@
 ## Debugging with GDB
 
-### Running Dosemu under gdb
+### Running under gdb
 
 * Add the following to your `~/.gdbinit` file to avoid unnecessary stopping.
 ~~~
