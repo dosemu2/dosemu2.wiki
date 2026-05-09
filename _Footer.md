@@ -1,1 +1,0 @@
-Konfigurował Adam Romek
