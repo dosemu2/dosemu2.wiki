@@ -6,7 +6,7 @@ fully-featured builds we recommend
 installing packages from [PPA](https://code.launchpad.net/~dosemu2/+archive/ubuntu/ppa).
 In this chapter we will build dosemu2
 with minimum dependencies, to save your
-time and efforts. Don't worry, if will
+time and efforts. Don't worry, it will
 still be fully functional.
 
 First clone this repo:
