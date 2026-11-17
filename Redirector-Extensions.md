@@ -15,7 +15,7 @@ Return:
     AX = DOS errno
 ```
 
-This function is called by FDPP (and an as yet unreleased version of FreeDOS) as part of the int21/7303 get extended free space on drive function.
+This function is called by FDPP, and FreeDOS (ke2044+) as part of the int21/7303 get extended free space on drive function.
 
 ## Get Large File Info (int2f/11a6)
 
@@ -50,7 +50,7 @@ The layout is the same as the buffer returned by int21/71A6 (get file informatio
 
 FILETIME values are 100ns units since 1601-01-01, converted from the host's UTC `time_t` with no time zone adjustment.
 
-This function is called by [the SEEKEXT resident tool](https://hg.pushbx.org/ecm/seekext/) and is provided by dosemu2's mfs (redirector).
+This function is called by FDPP, FreeDOS (ke2044+), EDRDOS(svardos fork) and the [SEEKEXT resident tool](https://hg.pushbx.org/ecm/seekext/) and is provided by dosemu2's mfs (redirector).
 
 ## Long Seek (int2f/11c2)
 ```
@@ -67,4 +67,4 @@ Return:
     AX = error code (0001h if not supported, though error 0001h can also be returned if supported)
 ```
 
-This function is called by FDPP and [by the SEEKEXT resident tool](https://hg.pushbx.org/ecm/seekext/) and is provided by dosemu2's mfs (redirector).
+This function is called by FDPP and by the [SEEKEXT resident tool](https://hg.pushbx.org/ecm/seekext/) and is provided by dosemu2's mfs (redirector).
