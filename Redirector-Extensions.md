@@ -18,9 +18,39 @@ Return:
 This function is called by FDPP (and an as yet unreleased version of FreeDOS) as part of the int21/7303 get extended free space on drive function.
 
 ## Get Large File Info (int2f/11a6)
+
 ```
-TBD
+AX = 11A6h
+  CF should be set
+  ES:DI -> SFT entry to query (is a redirector SFT)
+  DS:DX -> 52-byte buffer for file information (see below)
+
+Return:
+  CF clear if successful
+    AX = 0000h
+    DS:DX buffer filled in
+  CF set if error
+    AX = error code (0006h invalid handle)
+
+Format of file information:
+Offset  Size    Description
+ 00h    DWORD   file attributes (DOS attribute bits, as for int21/4300h)
+ 04h    QWORD   creation time (FILETIME)
+ 0Ch    QWORD   last access time (FILETIME)
+ 14h    QWORD   last write time (FILETIME)
+ 1Ch    DWORD   volume serial number
+ 20h    DWORD   file size, high 32 bits
+ 24h    DWORD   file size, low 32 bits
+ 28h    DWORD   number of links
+ 2Ch    DWORD   file index, high 32 bits
+ 30h    DWORD   file index, low 32 bits
 ```
+
+The layout is the same as the buffer returned by int21/71A6 (get file information by handle). It exists because the SFT holds only a 32-bit size and a single timestamp, so a redirector has to supply the rest itself.
+
+FILETIME values are 100ns units since 1601-01-01, converted from the host's UTC `time_t` with no time zone adjustment.
+
+This function is called by [the SEEKEXT resident tool](https://hg.pushbx.org/ecm/seekext/) and is provided by dosemu2's mfs (redirector).
 
 ## Long Seek (int2f/11c2)
 ```
